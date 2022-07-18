@@ -1,7 +1,6 @@
 import React from "react";
 import { ArrowLeftIcon } from "@heroicons/react/solid";
 import { useRouter } from "next/router";
-import Required from "../components/char/Required";
 
 const Daftar = () => {
   const router = useRouter();
@@ -31,10 +30,9 @@ const Daftar = () => {
             <div>
               <label
                 htmlFor="id_peserta"
-                className="block mb-1 text-14px font-medium"
+                className="block mb-1 text-14px font-medium after:content-['*'] after:text-multiplayer-red"
               >
                 ID Peserta
-                <Required />
               </label>
               <input
                 type="text"
@@ -45,10 +43,9 @@ const Daftar = () => {
             <div>
               <label
                 htmlFor="id_peserta"
-                className="block mb-1 text-14px font-medium"
+                className="block mb-1 text-14px font-medium after:content-['*'] after:text-multiplayer-red"
               >
                 Nama Lengkap
-                <Required />
               </label>
               <input
                 type="text"
@@ -59,10 +56,9 @@ const Daftar = () => {
             <div>
               <label
                 htmlFor="id_peserta"
-                className="block mb-1 text-14px font-medium"
+                className="block mb-1 text-14px font-medium after:content-['*'] after:text-multiplayer-red"
               >
                 Tanggal Lahir
-                <Required />
               </label>
               <input
                 type="date"
@@ -73,10 +69,9 @@ const Daftar = () => {
             <div>
               <label
                 htmlFor="id_peserta"
-                className="block mb-1 text-14px font-medium"
+                className="block mb-1 text-14px font-medium after:content-['*'] after:text-multiplayer-red"
               >
                 Jenis Kelamin
-                <Required />
               </label>
               <select className="border w-full rounded px-3 py-2 text-14px text-gray-1 border-gray-4">
                 <option>Pilih Jenis Kelamin</option>
@@ -87,10 +82,9 @@ const Daftar = () => {
             <div>
               <label
                 htmlFor="id_peserta"
-                className="block mb-1 text-14px font-medium"
+                className="block mb-1 text-14px font-medium after:content-['*'] after:text-multiplayer-red"
               >
                 Nomor Telepon
-                <Required />
               </label>
               <input
                 type="tel"
@@ -101,10 +95,9 @@ const Daftar = () => {
             <div>
               <label
                 htmlFor="id_peserta"
-                className="block mb-1 text-14px font-medium"
+                className="block mb-1 text-14px font-medium after:content-['*'] after:text-multiplayer-red"
               >
                 Password
-                <Required />
               </label>
               <input
                 type="password"
@@ -116,7 +109,7 @@ const Daftar = () => {
               <div>
                 <label
                   htmlFor="alamat"
-                  className="block mb-1 text-14px font-medium"
+                  className="block mb-1 text-14px font-medium after:content-['*'] after:text-multiplayer-red"
                 >
                   Alamat
                 </label>
