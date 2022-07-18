@@ -23,7 +23,7 @@ export default function Home() {
                 <h1 className="text-4xl text-white font-semibold leading-normal">
                   Lindungi Diri Dan Keluarga Dengan Vaksinasi
                 </h1>
-                <button className="px-5 py-2 flex items-center justify-center text-blue-3 bg-white rounded-[5px]">
+                <button className="px-5 py-2 flex items-center justify-center text-blue-3 bg-white rounded-[5px] font-medium">
                   Vaksin Sekarang
                 </button>
               </div>

@@ -65,18 +65,19 @@ const Navbar = () => {
               </svg>
             </a>
             <div className="flex items-center gap-[30px]">
-              <a
-                href="#"
+              <Link
+                href="/masuk"
                 className="border border-light-1 px-5 py-2 rounded-[5px] font-medium bg-blue-3 text-light-1 block"
               >
-                Masuk
-              </a>
-              <a
-                href="#"
-                className="border border-light-1 px-5 py-2 rounded-[5px] font-medium bg-light-1 text-blue-3 block"
-              >
-                Daftar
-              </a>
+                <div className="border border-light-1 px-5 py-2 rounded-[5px] font-medium bg-blue-3 text-light-1 block cursor-pointer">
+                  Masuk
+                </div>
+              </Link>
+              <Link href="/daftar">
+                <div className="border border-light-1 px-5 py-2 rounded-[5px] font-medium bg-light-1 text-blue-3 block cursor-pointer">
+                  Daftar
+                </div>
+              </Link>
             </div>
           </div>
         </div>
