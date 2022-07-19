@@ -7,16 +7,17 @@ const CariJadwal = () => {
         <div className="flex flex-col md:flex-row gap-[34px] justify-center">
           <div className="pr-5 md:border-r-2 w-full">
             <label
-              htmlFor="waktu"
+              htmlFor="lokasi"
               className="block text-20px font-medium text-gray-3 mb-2"
             >
-              Waktu
+              Lokasi
             </label>
-            <input
-              type="time"
-              id="waktu"
+            <select
+              id="lokasi"
               className="w-full text-20px font-medium text-blue-3 focus:outline-none"
-            />
+            >
+              <option value="">Semua</option>
+            </select>
           </div>
           <div className="pr-5 md:border-r-2 w-full">
             <label
@@ -36,7 +37,7 @@ const CariJadwal = () => {
               Vaksinasi Pada
             </h3>
             <p className="w-full text-20px font-medium text-blue-3 focus:outline-none">
-              00.00 WIB, 4 Juli 2022
+              Semua, 4 Juli 2022
             </p>
           </div>
           <div className="self-center w-full md:w-auto">
