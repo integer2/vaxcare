@@ -2,7 +2,7 @@ import React from "react";
 import { ArrowLeftIcon } from "@heroicons/react/solid";
 import { useRouter } from "next/router";
 
-const Daftar = () => {
+const PesertaDaftarPage = () => {
   const router = useRouter();
   return (
     <div className="bg-blue-3 py-16 min-h-screen flex h-full flex-col relative">
@@ -145,4 +145,4 @@ const Daftar = () => {
   );
 };
 
-export default Daftar;
+export default PesertaDaftarPage;

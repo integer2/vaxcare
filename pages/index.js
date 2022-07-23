@@ -4,7 +4,7 @@ import CariJadwal from "../components/search/CariJadwal";
 import HomeVaccineImages from "../components/HomeVaccineImages";
 import TahapanVaksinasi from "../components/TahapanVaksinasi";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <MainLayout>
       <div className="relative h-[580px]">
