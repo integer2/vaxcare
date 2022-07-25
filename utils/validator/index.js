@@ -1,7 +1,10 @@
 export const validasiForm = {
   id_peserta: {
     required: setRequired('ID Peserta'),
-    maxLength: setMaxLength('ID Peserta', 16),
+    pattern: {
+      message: 'ID Peserta tidak valid, gunakan nomor KTP/KK',
+      value: /^[0-9]{16}$/,
+    }
   },
   password: {
     required: setRequired("Password"),
@@ -16,7 +19,10 @@ export const validasiForm = {
     required: setRequired("Tanggal Lahir"),
   },
   jenis_kelamin: {
-    required: setRequired("Jenis Kelamin"),
+    required: {
+      message: "Pilih jenis kelamin!",
+      value: true,
+    },
   },
   no_telp: {
     required: setRequired("Nomor Telepn"),

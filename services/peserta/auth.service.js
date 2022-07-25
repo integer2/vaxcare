@@ -13,14 +13,14 @@ export const pesertaAuth = {
     }
   },
 
-  signup: async (
+  signup: async ({
     id_peserta,
     nama_lengkap,
     tanggal_lahir,
     jenis_kelamin,
     no_telp,
-    password
-  ) => {
+    password,
+  }) => {
     const response = await api.post(authUrl.signup, {
       id_peserta,
       nama_lengkap,
