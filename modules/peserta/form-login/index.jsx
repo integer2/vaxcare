@@ -1,33 +1,29 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-
-import {useStore} from "zustand"
-import store from "./hooks";
+import {useForm} from "react-hook-form"
 
 const FormLoginPeserta = () => {
+  const {register, handleSubmit, formState} = useForm();
+
+
   const noTelpRef = useRef();
   const passwordRef = useRef();
   
-  const handleLoginSubmit = (e) => {
-    e.preventDefault();
-    alert("Login Peserta");
+  const handleLoginSubmit = (data) => {
+    console.log(data)
   };
 
   const handleInputChange = (e) => {
     if(e.target === noTelpRef.current) {
       
     } else if (e.target === passwordRef.current) {
-      
+
     }
   }
 
-  useEffect(() => {
-    
-  })
-
   return (
     <form
-      onSubmit={handleLoginSubmit}
+      onSubmit={handleSubmit(handleLoginSubmit)}
       className="bg-white shadow-md rounded-[10px] px-20 py-16 max-w-[555px] w-full"
     >
       <div className="mb-16">
@@ -52,6 +48,7 @@ const FormLoginPeserta = () => {
             required
             ref={noTelpRef}
             onChange={handleInputChange}
+            {...register("no_telp")}
           />
         </div>
         <div>
@@ -67,10 +64,11 @@ const FormLoginPeserta = () => {
             required
             ref={passwordRef}
             onChange={handleInputChange}
+            {...register("password")}
           />
         </div>
         <div className="flex items-center gap-2">
-          <input type="checkbox" id="setuju" className="border border-gray-4" />
+          <input type="checkbox" id="setuju" className="border border-gray-4" required {...register("isChecked")}/>
           <label htmlFor="setuju" className="font-normal text-gray-1 text-14px">
             Mematuhi semua keputusan
           </label>
@@ -87,7 +85,7 @@ const FormLoginPeserta = () => {
         <p className="text-14px text-gray-1 text-center">
           Belum punya akun ?{" "}
           <span className="font-semibold">
-            <Link href="/">Daftar</Link>
+            <Link href="/daftar">Daftar</Link>
           </span>
         </p>
 
