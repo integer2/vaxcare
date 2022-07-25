@@ -3,6 +3,7 @@ import Image from "next/image";
 import CariJadwal from "../components/search/CariJadwal";
 import HomeVaccineImages from "../components/HomeVaccineImages";
 import TahapanVaksinasi from "../components/TahapanVaksinasi";
+import { getCookies } from "../utils/cookies";
 
 export default function HomePage() {
   return (
