@@ -15,7 +15,7 @@ const FormSignupPeserta = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-white shadow-md rounded-[10px] px-20 pt-16 pb-7 max-w-[957px] w-full"
+      className="bg-white shadow-md rounded-[10px] p-5 md:px-20 pt-12 md:pt-16 pb-7 max-w-[957px] w-full"
     >
       <div className="leading-normal mb-9">
         <h1 className="text-blue-3 text-24px font-semibold">
