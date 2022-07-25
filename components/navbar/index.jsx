@@ -128,24 +128,21 @@ function MenuAfterLogin() {
             Dashboard
           </a>
         </Link>
-        <a
-          href="#"
-          className="block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20"
-        >
-          Tiket
-        </a>
-        <a
-          href="#"
-          className="block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20"
-        >
-          Sertifikat
-        </a>
-        <a
-          href="#"
-          className="block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20"
-        >
-          Profile
-        </a>
+        <Link href="/peserta/tiket">
+          <a className="block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20">
+            Tiket
+          </a>
+        </Link>
+        <Link href="/peserta/sertifikat">
+          <a className="block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20">
+            Sertifikat
+          </a>
+        </Link>
+        <Link href="/peserta/profile">
+          <a className="block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20">
+            Profile
+          </a>
+        </Link>
       </div>
     </div>
   );

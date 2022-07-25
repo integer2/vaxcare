@@ -9,7 +9,7 @@ export default function HomePage() {
   return (
     <MainLayout>
       <div>
-        <div className="relative h-[580px] -top-20">
+        <div className="relative h-[580px] -top-24">
           <div className="absolute -z-50 h-full w-full">
             <Image
               src={"/bg-home.svg"}
