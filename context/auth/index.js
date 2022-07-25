@@ -26,6 +26,12 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const logout = () => {
+    setUser(undefined);
+    setIsAuthenticated(false);
+    cleanCookies();
+  }
+
   const handleFirstVisit = async () => {
     const cookies = getCookies();
     const { token } = cookies;
