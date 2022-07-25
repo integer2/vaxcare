@@ -2,7 +2,7 @@ import axios from "axios";
 import { API_URL } from "../constant";
 import { getCookies } from "../utils/cookies";
 
-export const setupAPIClient = (ctx) => {
+export const API = (ctx) => {
   let cookies = getCookies(ctx)
 
   const api = axios.create({
@@ -14,7 +14,3 @@ export const setupAPIClient = (ctx) => {
 
   return api;
 }
-
-const api = setupAPIClient();
-
-export default api;

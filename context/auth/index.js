@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import api from "../../services/api.service";
+import { API } from "../../services/api.service";
+import { pesertaAuth } from "../../services/peserta/auth.service";
 import { cleanCookies, getCookies } from "../../utils/cookies";
 
 const AuthContext = createContext({
@@ -7,19 +8,25 @@ const AuthContext = createContext({
   isAuthenticated: false,
   setUser: () => {},
   setIsAuthenticated: () => {},
+  login: Promise,
+  logout: () => {},
 });
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
+  const login = async ({ no_telp, password }) => {
+    await pesertaAuth.login({ no_telp, password });
+  };
+
   const handleFirstVisit = async () => {
     const cookies = getCookies();
     const { token } = cookies;
     if (token) {
       try {
-        const { data } = await api.post("/auth/peserta");
-        setUser(data);
+        const result = await pesertaAuth.auth();
+        setUser(result);
         setIsAuthenticated(true);
       } catch (error) {
         setUser(undefined);
@@ -39,6 +46,7 @@ export const AuthProvider = ({ children }) => {
         isAuthenticated,
         setUser,
         setIsAuthenticated,
+        login,
       }}
     >
       {children}
