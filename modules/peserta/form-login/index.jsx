@@ -9,8 +9,6 @@ import "react-toastify/dist/ReactToastify.min.css";
 import { useRouter } from "next/router";
 import LoadingSpinner from "../../../components/loading";
 import { useAuth } from "../../../context/auth";
-import { pesertaAuth } from "../../../services/peserta/auth.service";
-import { getCookies } from "../../../utils/cookies";
 
 const FormLoginPeserta = () => {
   const {
@@ -19,7 +17,7 @@ const FormLoginPeserta = () => {
     formState: { errors },
   } = useForm();
 
-  const { setUser, setIsAuthenticated, login } = useAuth();
+  const { login } = useAuth();
 
   const [loading, setLoading] = React.useState(false);
   const router = useRouter();
@@ -27,11 +25,8 @@ const FormLoginPeserta = () => {
   const onSubmit = async (data) => {
     setLoading(true);
     try {
-      await pesertaAuth.login(data);
-      const result = await pesertaAuth.auth();
-      setUser(result);
-      setIsAuthenticated(true);
-      router.push("/");
+      await login(data);
+      router.push('/');
     } catch (error) {
       console.log(error);
       toast.error(error?.response?.data?.message);

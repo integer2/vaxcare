@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { API } from "../../services/api.service";
 import { pesertaAuth } from "../../services/peserta/auth.service";
 import { cleanCookies, getCookies } from "../../utils/cookies";
 
@@ -17,7 +16,14 @@ export const AuthProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   const login = async ({ no_telp, password }) => {
-    await pesertaAuth.login({ no_telp, password });
+    try {
+      await pesertaAuth.login({ no_telp, password });
+      const result = await pesertaAuth.auth();
+      setUser(result);
+      setIsAuthenticated(true);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const handleFirstVisit = async () => {
