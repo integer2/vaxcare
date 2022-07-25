@@ -20,3 +20,11 @@ html {
 .layout-wrapper > * {
   min-width: 0;
 }
+
+.menu-layout-wrapper {
+  display: flex;
+}
+
+.menu-layout-wrapper > * {
+  min-width: 0;
+}
