@@ -17,7 +17,7 @@ const FormLoginPeserta = () => {
     formState: { errors },
   } = useForm();
 
-  const { login } = useAuth();
+  const { loginPeserta } = useAuth();
 
   const [loading, setLoading] = React.useState(false);
   const router = useRouter();
@@ -25,10 +25,9 @@ const FormLoginPeserta = () => {
   const onSubmit = async (data) => {
     setLoading(true);
     try {
-      await login(data);
-      router.push('/');
+      await loginPeserta(data);
+      router.push("/");
     } catch (error) {
-      console.log(error);
       toast.error(error?.response?.data?.message);
     } finally {
       setLoading(false);

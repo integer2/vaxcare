@@ -3,6 +3,8 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useAuth } from "../../context/auth";
+import menuAdmin from "../../data/menu-admin";
+import menuPeserta from "../../data/menu-peserta";
 
 const Navbar = () => {
   const router = useRouter();
@@ -99,11 +101,26 @@ function MenuBeforeLogin() {
 
 function MenuAfterLogin() {
   const { user } = useAuth();
+  const [menu, setMenu] = React.useState([]);
+
+  useEffect(() => {
+    switch (user.role) {
+      case "admin":
+        setMenu(menuAdmin);
+        break;
+      case "peserta":
+        setMenu(menuPeserta);
+        break;
+      default:
+        setMenu([]);
+        break;
+    }
+  }, [user]);
   return (
     <div className="px-4 py-2 flex gap-2 items-center bg-white rounded-[5px] relative hover:rounded-b-none cursor-pointer group">
       {/* Button Dropdown */}
       <div className="max-w-[10ch] whitespace-nowrap overflow-hidden text-ellipsis font-medium text-blue-3 ">
-        {user ? user.nama_lengkap : "Guest"}
+        {user.role === "peserta" ? user.nama_lengkap : user.nama}
       </div>
       <div className="text-blue-3">
         <svg
@@ -123,26 +140,15 @@ function MenuAfterLogin() {
       </div>
       {/* Dropdown */}
       <div className="absolute bottom-0 translate-y-full left-0 bg-inherit shadow-md w-full text-blue-3 font-medium pt-1 pb-2 rounded-b-[5px] hidden transition-all group-hover:block">
-        <Link href="/peserta/dashboard">
-          <a className="block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20">
-            Dashboard
-          </a>
-        </Link>
-        <Link href="/peserta/tiket">
-          <a className="block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20">
-            Tiket
-          </a>
-        </Link>
-        <Link href="/peserta/sertifikat">
-          <a className="block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20">
-            Sertifikat
-          </a>
-        </Link>
-        <Link href="/peserta/profile">
-          <a className="block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20">
-            Profile
-          </a>
-        </Link>
+        {menu.map((v, index) => {
+          return (
+            <Link key={index} href={v.href}>
+              <a className="block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20">
+                {v.label}
+              </a>
+            </Link>
+          );
+        })}
       </div>
     </div>
   );

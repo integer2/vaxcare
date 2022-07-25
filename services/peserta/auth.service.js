@@ -10,6 +10,7 @@ export const pesertaAuth = {
       updateCookies(token);
     } catch (error) {
       cleanCookies();
+      throw error;
     }
   },
 
