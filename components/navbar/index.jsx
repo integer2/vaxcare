@@ -27,7 +27,7 @@ const Navbar = () => {
 
   return (
     <header
-      className={`fixed z-50 w-full transition-all ${
+      className={`sticky top-0 z-50 w-full transition-all ${
         isScroll
           ? "bg-blue-3 shadow-md"
           : `${router.pathname === "/" ? "bg-transparent" : "bg-blue-3"}`
@@ -98,7 +98,7 @@ function MenuBeforeLogin() {
 }
 
 function MenuAfterLogin() {
-  const {user} = useAuth();
+  const { user } = useAuth();
   return (
     <div className="px-4 py-2 flex gap-2 items-center bg-white rounded-[5px] relative hover:rounded-b-none cursor-pointer group">
       {/* Button Dropdown */}
@@ -123,12 +123,11 @@ function MenuAfterLogin() {
       </div>
       {/* Dropdown */}
       <div className="absolute bottom-0 translate-y-full left-0 bg-inherit shadow-md w-full text-blue-3 font-medium pt-1 pb-2 rounded-b-[5px] hidden transition-all group-hover:block">
-        <a
-          href="#"
-          className="block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20"
-        >
-          Dashboard
-        </a>
+        <Link href="/peserta/dashboard">
+          <a className="block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20">
+            Dashboard
+          </a>
+        </Link>
         <a
           href="#"
           className="block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20"

@@ -4,7 +4,7 @@ import tahapanVaksinasiData from "../data/tahapan-vaksinasi.data";
 
 const TahapanVaksinasi = () => {
   return (
-    <div className="flex gap-5 justify-between">
+    <div className="flex flex-col md:flex-row gap-5 justify-between">
       {tahapanVaksinasiData.map((data, index) => {
         return (
           <div key={index} className="flex-1">

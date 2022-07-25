@@ -4,7 +4,7 @@ import homeVaccineData from "../data/home-vaccine.data";
 
 const HomeVaccineImages = () => {
   return (
-    <div className="flex gap-[50px] justify-center items-center">
+    <div className="flex flex-col md:flex-row gap-[50px] justify-center items-center">
       {homeVaccineData.map((data, index) => {
         return (
           <div key={index}>
