@@ -3,7 +3,7 @@ import { authUrl } from "./constant";
 import { cleanCookies, updateCookies } from "../../utils/cookies";
 
 export const pesertaAuth = {
-  login: async (no_telp, password) => {
+  login: async ({no_telp, password}) => {
     try {
       const response = await api.post(authUrl.login, { no_telp, password });
       const token = response.data.token;
