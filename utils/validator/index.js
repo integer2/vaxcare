@@ -41,21 +41,21 @@ export const validasiForm = {
   }
 };
 
-function setRequired(label) {
+export function setRequired(label) {
   return ({
     message: `${label} tidak boleh kosong`,
     value: true,
   });
 }
 
-function setMinLength(label, value) {
+export function setMinLength(label, value) {
   return ({
     message: `${label} minimal ${value} karakter`,
     value: value,
   });
 }
 
-function setMaxLength(label, value) {
+export function setMaxLength(label, value) {
   return ({
     message: `${label} maksimal ${value} karakter`,
     value: value,
