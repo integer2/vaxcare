@@ -3,6 +3,8 @@ import { pesertaAuth } from "../../services/peserta/auth.service";
 import { adminAuth } from "../../services/admin/auth.service";
 import { cleanCookies, getCookies } from "../../utils/cookies";
 import jwt from "jsonwebtoken";
+import menuPeserta from "../../data/menu-peserta";
+import menuAdmin from "../../data/menu-admin";
 
 const AuthContext = createContext({
   user: undefined,
@@ -11,18 +13,20 @@ const AuthContext = createContext({
   setIsAuthenticated: () => {},
   loginPeserta: Promise,
   loginAdmin: Promise,
+  menu: [],
   logout: () => {},
 });
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [menu, setMenu] = useState([]);
 
   const loginPeserta = async ({ no_telp, password }) => {
     try {
       await pesertaAuth.login({ no_telp, password });
       const peserta = await pesertaAuth.auth();
-      setUser(peserta);
+      setUser({...peserta, nama: peserta.nama});
       setIsAuthenticated(true);
     } catch (error) {
       throw error;
@@ -51,15 +55,17 @@ export const AuthProvider = ({ children }) => {
     const { token } = cookies;
     if (token) {
       try {
-        const roles = jwt.verify(token, 'vaxcare secret ssshhhhh').role;
+        const roles = jwt.verify(token, "vaxcare secret ssshhhhh").role;
         if (roles === "peserta") {
           const peserta = await pesertaAuth.auth();
-          setUser(peserta);
+          setUser({...peserta, nama: peserta.nama});
           setIsAuthenticated(true);
+          setMenu(menuPeserta);
         } else if (roles === "admin") {
           const admin = await adminAuth.auth();
           setUser(admin);
           setIsAuthenticated(true);
+          setMenu(menuAdmin);
         }
       } catch (error) {
         setUser(undefined);
@@ -82,6 +88,7 @@ export const AuthProvider = ({ children }) => {
         loginPeserta,
         loginAdmin,
         logout,
+        menu,
       }}
     >
       {children}

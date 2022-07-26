@@ -1,12 +1,12 @@
-import React from "react";
+import React, { useEffect } from "react";
 import MenuSidebar from "../../../components/menu-sidebar";
 import { useAuth } from "../../../context/auth";
 import { useRouter } from "next/router";
 import UserBoardHero from "../../../components/user-board-hero";
+import menuAdmin from "../../../data/menu-admin";
+import menuPeserta from "../../../data/menu-peserta";
 
 const MenuLayout = ({ children }) => {
-  const router = useRouter();
-  const { user } = useAuth();
   return (
     <div>
       <UserBoardHero />

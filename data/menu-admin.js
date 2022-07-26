@@ -4,21 +4,17 @@ const menuAdmin = [
     href: "/admin/dashboard",
   },
   {
-    label: "Admin",
+    label: "Jadwal",
     href: "/admin/jadwal",
   },
   {
-    label: "Sertifikat",
+    label: "Vaksin",
     href: "/admin/vaksin",
   },
   {
     label: "Staf Medis",
     href: "/admin/staf_medis",
   },
-  {
-    label: "Logout",
-    href: "/logout",
-  }
 ];
 
 export default menuAdmin;
