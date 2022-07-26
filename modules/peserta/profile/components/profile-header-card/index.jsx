@@ -1,5 +1,6 @@
 import React from "react";
 import { useAuth } from "../../../../../context/auth";
+import { UserGroupIcon, UserIcon, UsersIcon } from "@heroicons/react/outline";
 
 const ProfileHeaderCard = ({ user }) => {
   const { logout } = useAuth();
@@ -15,7 +16,9 @@ const ProfileHeaderCard = ({ user }) => {
     >
       <div className="flex items-center gap-10">
         <div>
-          <div className="h-[100px] w-[100px] bg-slate-300 rounded-full"></div>
+          <div className="h-[100px] w-[100px] bg-white rounded-full flex shadow-lg border p-5">
+            <UserIcon  className="text-gray-1"/>
+          </div>
         </div>
         <div className="flex flex-col">
           <div className="text-24px text-gray-1 font-medium mb-2">

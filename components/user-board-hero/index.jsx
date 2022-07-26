@@ -1,15 +1,18 @@
+import { UserIcon } from "@heroicons/react/outline";
 import { useRouter } from "next/router";
 import React from "react";
 import { useAuth } from "../../context/auth";
 
 const UserBoardHero = () => {
-  const {user} = useAuth();
+  const { user } = useAuth();
   const router = useRouter();
   return (
     <div className="w-full relative h-[268px]  bg-blue-3">
       <div className="flex container">
         <div className="flex flex-col items-center justify-center py-12 max-w-[274px] w-full gap-4">
-          <div className="h-[100px] w-[100px] bg-white rounded-full"></div>
+          <div className="h-[100px] w-[100px] bg-white rounded-full flex p-5">
+            <UserIcon className="text-gray-1" />
+          </div>
           <div className="text-white text-center">
             <p className="mb-2 text-24px font-medium">{user?.nama}</p>
             <p className="font-medium">{user?.id}</p>
