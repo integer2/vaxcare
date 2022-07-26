@@ -15,7 +15,7 @@ const AuthContext = createContext({
   loginPeserta: Promise,
   loginAdmin: Promise,
   menu: [],
-  logout: () => {},
+  logout: Promise,
 });
 
 export const AuthProvider = ({ children }) => {
