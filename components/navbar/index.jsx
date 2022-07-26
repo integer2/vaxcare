@@ -83,14 +83,14 @@ function MenuBeforeLogin() {
   return (
     <>
       <Link
-        href="/masuk"
+        href="/auth/peserta/masuk"
         className="border border-light-1 px-5 py-2 rounded-[5px] font-medium bg-blue-3 text-light-1 block"
       >
         <div className="border border-light-1 px-5 py-2 rounded-[5px] font-medium bg-blue-3 text-light-1 block cursor-pointer">
           Masuk
         </div>
       </Link>
-      <Link href="/daftar">
+      <Link href="/auth/peserta/daftar">
         <div className="border border-light-1 px-5 py-2 rounded-[5px] font-medium bg-light-1 text-blue-3 block cursor-pointer">
           Daftar
         </div>

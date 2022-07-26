@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import FormAlert from "../../../components/form-validation-alert";
-import LoadingSpinner from "../../../components/loading";
+import { LoadingSpinner } from "../../../components/loading";
 import { validasiForm } from "../../../utils/validator";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.min.css";

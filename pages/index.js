@@ -16,6 +16,7 @@ export default function HomePage() {
               layout="fill"
               objectFit="cover"
               alt="vaxcare-home"
+              priority={true}
             />
           </div>
           <div className="container h-full">

@@ -7,7 +7,7 @@ import FormAlert from "../../../components/form-validation-alert";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.min.css";
 import { useRouter } from "next/router";
-import LoadingSpinner from "../../../components/loading";
+import { LoadingSpinner } from "../../../components/loading";
 import { useAuth } from "../../../context/auth";
 
 const FormLoginPeserta = () => {
@@ -117,7 +117,7 @@ const FormLoginPeserta = () => {
             </span>
           </p>
 
-          <Link href={"/admin/masuk"}>
+          <Link href={"/auth/admin/masuk"}>
             <div className="w-full flex items-center justify-center bg-transparent border border-gray-2 text-gray-1 font-medium py-2 rounded-md cursor-pointer">
               Masuk Sebagai Administrator
             </div>

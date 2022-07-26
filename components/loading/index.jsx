@@ -1,6 +1,7 @@
+import Image from "next/image";
 import React from "react";
 
-const LoadingSpinner = () => {
+export const LoadingSpinner = () => {
   return (
     <div role="status">
       <svg
@@ -24,4 +25,13 @@ const LoadingSpinner = () => {
   );
 };
 
-export default LoadingSpinner;
+export const LoadingSplashScreen = () => {
+  return (
+    <div className="flex justify-center items-center h-screen bg-blue-3">
+      <div className="relative max-w-xs">
+
+      </div>
+      <Image src={"/vaxcare.png"} layout="fill" alt="vaxcare"/>
+    </div>
+  );
+}

@@ -1,5 +1,5 @@
 import React from 'react'
-import { cleanCookies, getCookies } from '../utils/cookies'
+import { cleanCookies, getCookies } from '../../utils/cookies'
 
 export const getServerSideProps = async () => {
   return {
