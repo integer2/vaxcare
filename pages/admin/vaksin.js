@@ -1,23 +1,28 @@
-import React, { createContext } from "react";
+import React from "react";
 import MainLayout from "../../components/layout/MainLayout";
 import DataVaksin from "../../modules/admin/data-vaksin";
 import MenuLayout from "../../modules/layouts/menu-layout";
 
 import { VaksinContext } from "../../context/vaksin";
+import { API } from "../../services/api.service";
 
-export async function getServerSideProps() {
-  return {
-    props: {
-      vaksin: [
-        {
-          no_batch_vaksin: 1,
-          nama: "Vaksin 1",
-          stok: 10,
-          id_administrator: 100121213,
-        },
-      ],
-    },
-  };
+export async function getServerSideProps(ctx) {
+  try {
+    const response = await API(ctx).post("/vaksin/byAdminId");
+    const { vaksin } = response.data;
+    return {
+      props: {
+        vaksin: vaksin,
+      },
+    };
+  } catch (error) {
+    console.log(error);
+    return {
+      props: {
+        vaksin: [],
+      },
+    };
+  }
 }
 
 const VaksinPage = (props) => {
