@@ -5,7 +5,6 @@ import { validasiForm } from "../../../utils/validator";
 import FormAlert from "../../../components/form-validation-alert";
 
 import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.min.css";
 import { useRouter } from "next/router";
 import { LoadingSpinner } from "../../../components/loading";
 import { useAuth } from "../../../context/auth";

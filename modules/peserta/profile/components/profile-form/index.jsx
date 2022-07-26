@@ -1,17 +1,52 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import FormAlert from "../../../../../components/form-validation-alert";
+import { useAuth } from "../../../../../context/auth";
+import { pesertaService } from "../../../../../services/peserta/peserta.service";
 import { validasiForm } from "../../../../../utils/validator";
+import { LoadingSpinner } from "../../../../../components/loading";
 
-const ProfileForm = ({ user }) => {
+import { toast } from "react-toastify";
+
+const ProfileForm = () => {
+  const [loading, setLoading] = React.useState(false);
+
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
 
+  const { user, setUser } = useAuth();
+
+  const onClick = async (data) => {
+    setLoading(true);
+    try {
+      const response = await pesertaService.update(data);
+      toast.success("Datamu berhasil disimpan");
+      setUser((prevUser) => {
+        return {
+          ...prevUser,
+          ...response.peserta,
+          nama: response.peserta.nama_lengkap,
+        };
+      });
+    } catch (error) {
+      toast.error("ID Peserta atau Nomor Telepon sudah terdaftar");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (!user) {
+    return null;
+  }
+
   return (
-    <form className="p-10 bg-white shadow-lg rounded-[10px]">
+    <form
+      onSubmit={handleSubmit(onClick)}
+      className="p-10 bg-white shadow-lg rounded-[10px]"
+    >
       <h1 className="text-24px font-medium text-gray-1">Data Diri</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-24 gap-y-4 mb-9">
         <div>
@@ -78,6 +113,7 @@ const ProfileForm = ({ user }) => {
           <select
             id="jenis_kelamin"
             className="border w-full rounded px-3 py-2 text-14px text-gray-1 border-gray-4"
+            defaultValue={user?.jenis_kelamin}
             {...register("jenis_kelamin", validasiForm.jenis_kelamin)}
           >
             <option value={""}>Pilih Jenis Kelamin</option>
@@ -141,7 +177,8 @@ const ProfileForm = ({ user }) => {
         </div>
       </div>
       <div>
-        <button className="ml-auto flex max-w-[169px] w-full p-2 items-center justify-center bg-multiplayer-orange text-white font-medium rounded-[5px]">
+        <button className="ml-auto flex max-w-[169px] w-full p-2 items-center justify-center bg-multiplayer-orange text-white font-medium rounded-[5px] disabled:opacity-50" disabled={loading}>
+          {loading && <LoadingSpinner />}
           Simpan
         </button>
       </div>

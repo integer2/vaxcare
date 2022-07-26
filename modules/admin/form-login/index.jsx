@@ -4,8 +4,7 @@ import { useForm } from "react-hook-form";
 import { validasiForm } from "../../../utils/validator";
 import FormAlert from "../../../components/form-validation-alert";
 
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.min.css";
+import { toast } from "react-toastify";
 import { useRouter } from "next/router";
 import { LoadingSpinner } from "../../../components/loading";
 import { useAuth } from "../../../context/auth";
@@ -36,7 +35,6 @@ const FormLoginAdmin = () => {
 
   return (
     <>
-      <ToastContainer />
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="bg-white shadow-md rounded-[10px] p-10 md:px-20 py-16 max-w-[555px] w-full"

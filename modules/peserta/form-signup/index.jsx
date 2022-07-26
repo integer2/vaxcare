@@ -3,8 +3,7 @@ import { useForm } from "react-hook-form";
 import FormAlert from "../../../components/form-validation-alert";
 import { LoadingSpinner } from "../../../components/loading";
 import { validasiForm } from "../../../utils/validator";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.min.css";
+import { toast } from "react-toastify";
 import { useRouter } from "next/router";
 
 import { pesertaAuth } from "../../../services/peserta/auth.service";
@@ -38,7 +37,6 @@ const FormSignupPeserta = () => {
 
   return (
     <>
-      <ToastContainer />
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="bg-white shadow-md rounded-[10px] p-10 md:px-20 pt-12 md:pt-16 pb-7 max-w-[957px] w-full"

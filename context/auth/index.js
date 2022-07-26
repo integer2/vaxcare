@@ -105,6 +105,7 @@ export const AuthProvider = ({ children }) => {
     }
   }, [user, router, isLoading]);
 
+  // check window is defined
   return (
     <AuthContext.Provider
       value={{
