@@ -4,6 +4,7 @@ import { useAuth } from "../../context/auth";
 
 const UserBoardHero = () => {
   const {user} = useAuth();
+  console.log(user)
   const router = useRouter();
   return (
     <div className="w-full relative h-[268px]  bg-blue-3">

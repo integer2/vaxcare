@@ -40,7 +40,7 @@ export const AuthProvider = ({ children }) => {
     try {
       await pesertaAuth.login({ no_telp, password });
       const peserta = await pesertaAuth.auth();
-      setUser({ ...peserta, nama: peserta.nama });
+      setUser({ ...peserta, nama: peserta.nama_lengkap });
       setIsAuthenticated(true);
       setMenu(menuPeserta);
     } catch (error) {

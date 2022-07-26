@@ -78,27 +78,6 @@ const FormLoginPeserta = () => {
             />
             {errors.password && <FormAlert message={errors.password.message} />}
           </div>
-          <div>
-            <div className="flex item-center gap-2">
-              <input
-                type="checkbox"
-                id="setuju"
-                className="border border-gray-4"
-                {...register("isChecked", {
-                  required: { message: "Anda harus menyetujui", value: true },
-                })}
-              />
-              <label
-                htmlFor="setuju"
-                className="font-normal text-gray-1 text-14px"
-              >
-                Mematuhi semua keputusan
-              </label>
-            </div>
-            {errors.isChecked && (
-              <FormAlert message={errors.isChecked.message} />
-            )}
-          </div>
         </div>
         <div className="flex flex-col gap-8 mt-8">
           <button
