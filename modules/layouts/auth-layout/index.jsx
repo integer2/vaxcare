@@ -9,7 +9,7 @@ const AuthLayout = ({children}) => {
     <div className="bg-blue-3 py-16 min-h-screen flex h-full flex-col relative">
       <button
         onClick={() => {
-          router.push("/");
+          router.back()
         }}
         className="absolute top-6 left-6"
       >
