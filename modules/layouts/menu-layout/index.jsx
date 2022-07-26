@@ -8,7 +8,7 @@ import menuPeserta from "../../../data/menu-peserta";
 
 const MenuLayout = ({ children }) => {
   return (
-    <div>
+    <div className="bg-gray-8">
       <UserBoardHero />
       <div className="menu-layout-wrapper container">
         <div className="max-w-[274px] w-full">

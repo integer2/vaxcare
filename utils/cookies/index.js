@@ -15,7 +15,5 @@ export const updateCookies = (token, ctx) => {
 };
 
 export const cleanCookies = (ctx) => {
-  for (const token of ["token"]) {
-    destroyCookie(ctx, token);
-  }
+  destroyCookie(ctx, "token");
 };
