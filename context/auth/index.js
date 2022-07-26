@@ -100,7 +100,6 @@ export const AuthProvider = ({ children }) => {
       let role = user?.role;
       if (router.pathname.startsWith("/peserta") && role !== "peserta") {
         if (role) {
-          console.log(router.pathname.replace("peserta", role));
           router.push(router.pathname.replace("peserta", role));
         } else {
           router.push("/");
@@ -108,7 +107,6 @@ export const AuthProvider = ({ children }) => {
       }
       if (router.pathname.startsWith("/admin") && role !== "admin") {
         if (role) {
-          console.log(router.pathname.replace("admin", role));
           router.push(router.pathname.replace("admin", role));
         } else {
           router.push("/");
