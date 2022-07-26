@@ -92,7 +92,7 @@ const FormLoginPeserta = () => {
           <p className="text-14px text-gray-1 text-center">
             Belum punya akun ?{" "}
             <span className="font-semibold">
-              <Link href="/daftar">Daftar</Link>
+              <Link href="/auth/peserta/daftar">Daftar</Link>
             </span>
           </p>
 

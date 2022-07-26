@@ -34,6 +34,7 @@ module.exports = {
           4: "#CCCCCC",
           5: "#E5E5E5",
           6: "#F4F4F4",
+          7: "#828282",
         },
         dark: {
           1: "#000000",
@@ -63,7 +64,7 @@ module.exports = {
           purple: "#5E5CE6",
           orange: "#FF9500",
           pink: "#EC407A",
-          red: "#FF3B30",
+          red: "#EB5757",
           cerulen: "#36BAF5",
           gray: "#607D8B",
           turqoise: "#2EC3C2",

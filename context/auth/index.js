@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { pesertaAuth } from "../../services/peserta/auth.service";
 import { adminAuth } from "../../services/admin/auth.service";
@@ -6,7 +6,6 @@ import { cleanCookies, getCookies } from "../../utils/cookies";
 import jwt from "jsonwebtoken";
 import menuPeserta from "../../data/menu-peserta";
 import menuAdmin from "../../data/menu-admin";
-import { LoadingSplashScreen } from "../../components/loading";
 
 const AuthContext = createContext({
   user: undefined,
@@ -25,16 +24,6 @@ export const AuthProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [menu, setMenu] = useState([]);
   const router = useRouter();
-
-  let role = user?.role;
-  let allowed = true;
-
-  if (router.pathname.startsWith("/peserta" && role !== "peserta")) {
-    allowed = false;
-  }
-  if (router.pathname.startsWith("/admin" && role !== "admin")) {
-    allowed = false;
-  }
 
   const loginPeserta = async ({ no_telp, password }) => {
     try {
@@ -64,6 +53,7 @@ export const AuthProvider = ({ children }) => {
     setUser(undefined);
     setIsAuthenticated(false);
     cleanCookies();
+    setMenu([]);
   };
 
   const handleFirstVisit = async () => {
