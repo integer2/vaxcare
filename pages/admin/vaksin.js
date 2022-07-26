@@ -27,12 +27,18 @@ export async function getServerSideProps(ctx) {
 
 const VaksinPage = (props) => {
   const [vaksin, setVaksin] = React.useState(props.vaksin);
+  const [showTambahVaksin, setShowTambahVaksin] = React.useState(false);
 
   return (
     <MainLayout>
       <MenuLayout>
         <VaksinContext.Provider
-          value={{ vaksin: vaksin, setVaksin: setVaksin }}
+          value={{
+            vaksin: vaksin,
+            setVaksin: setVaksin,
+            showTambahVaksin: showTambahVaksin,
+            setShowTambahVaksin: setShowTambahVaksin,
+          }}
         >
           <DataVaksin />
         </VaksinContext.Provider>
