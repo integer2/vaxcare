@@ -13,7 +13,7 @@ const menuAdmin = [
   },
   {
     label: "Staf Medis",
-    href: "/admin/staf_medis",
+    href: "/admin/staff-medis",
   },
 ];
 
