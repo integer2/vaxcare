@@ -3,8 +3,6 @@ import React from "react";
 import { toast } from "react-toastify";
 import ModalContainer from "../../../../../components/modal-container";
 import { useStaffMedis } from "../../../../../context/staff-medis";
-import { useVaksin } from "../../../../../context/vaksin";
-import { API } from "../../../../../services/api.service";
 
 const DeleteStaff = ({ closeModal, dataStaffMedis }) => {
   const { deleteStaffMedis } = useStaffMedis();
@@ -14,7 +12,7 @@ const DeleteStaff = ({ closeModal, dataStaffMedis }) => {
       await deleteStaffMedis(dataStaffMedis);
       toast.success("Data vaksin berhasil dihapus");
     } catch (error) {
-      console.log(error);
+      toast.error(error.response.data.message);
     } finally {
       closeModal();
     }

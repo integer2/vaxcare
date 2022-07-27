@@ -9,7 +9,6 @@ const EditVaksin = ({ vaksinData, closeModal }) => {
   const { setVaksin } = useVaksin();
 
   const onSubmit = async (data) => {
-    console.log(data);
     try {
       await API().post("/vaksin/edit", data);
       setVaksin((prevValue) => {

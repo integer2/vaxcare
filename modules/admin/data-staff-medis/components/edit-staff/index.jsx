@@ -8,7 +8,6 @@ const EditStaff = ({ staffData, closeModal }) => {
   const { updateStaffMedis } = useStaffMedis();
 
   const onSubmit = async (data) => {
-    console.log(data);
     try {
       await updateStaffMedis(data);
       toast.success("Staff Medis berhasil diupdate");

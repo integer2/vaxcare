@@ -23,7 +23,6 @@ export const getServerSideProps = async (ctx) => {
 };
 
 const StafMedisPage = ({ staff_medis }) => {
-  console.log(staff_medis);
   return (
     <MainLayout>
       <MenuLayout>
