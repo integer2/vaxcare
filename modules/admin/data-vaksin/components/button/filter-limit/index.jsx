@@ -1,6 +1,6 @@
 import React from "react";
 
-const FilterLimit = () => {
+const FilterLimit = ({setPageSize}) => {
   return (
     <div className="flex items-center gap-3">
       <label htmlFor="tampil-limit">Tampil</label>
@@ -8,6 +8,7 @@ const FilterLimit = () => {
         id="tampil-limit"
         defaultValue={"10"}
         className="bg-gray-5 outline-none rounded-lg p-2"
+        onChange={(e) => setPageSize(e.target.value)}
       >
         <option value="5">5</option>
         <option value="10">10</option>
