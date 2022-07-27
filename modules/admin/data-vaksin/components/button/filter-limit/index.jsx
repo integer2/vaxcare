@@ -10,7 +10,6 @@ const FilterLimit = ({ setPageSize }) => {
         className="bg-gray-5 outline-none rounded-lg p-2"
         onChange={(e) => setPageSize(parseInt(e.target.value))}
       >
-        <option value="1">1</option>
         <option value="5">5</option>
         <option value="10">10</option>
         <option value="15">15</option>
