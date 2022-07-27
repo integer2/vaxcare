@@ -86,6 +86,11 @@ const TambahVaksin = () => {
               {...register("no_batch_vaksin", {
                 required: setRequired("Nomor Batch"),
                 maxLength: setMaxLength("Nomor Batch", 11),
+                // number only
+                pattern: {
+                  message: "Nomor Batch hanya boleh angka",
+                  value: /^[0-9]+$/,
+                },
               })}
             />
             {errors?.no_batch_vaksin && (
