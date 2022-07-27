@@ -54,6 +54,7 @@ export const AuthProvider = ({ children }) => {
     setIsAuthenticated(false);
     cleanCookies();
     setMenu([]);
+    router.push("/");
   };
 
   const handleFirstVisit = async () => {

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useAuth } from "../../context/auth";
 import menuAdmin from "../../data/menu-admin";
 import menuPeserta from "../../data/menu-peserta";
+import LogoutButton from "../logout-button";
 
 const Navbar = () => {
   const router = useRouter();
@@ -149,6 +150,13 @@ function MenuAfterLogin() {
             </Link>
           );
         })}
+        {user?.role === "admin" && (
+          <LogoutButton
+            className={
+              "block px-4 py-2 hover:bg-blue-2 hover:bg-opacity-20 w-full text-left"
+            }
+          />
+        )}
       </div>
     </div>
   );

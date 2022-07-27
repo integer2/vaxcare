@@ -2,28 +2,10 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import React from "react";
 import { useAuth } from "../../context/auth";
-
-const menuList = [
-  {
-    label: "Dashboard",
-    href: "/peserta/dashboard",
-  },
-  {
-    label: "Tiket",
-    href: "/peserta/tiket",
-  },
-  {
-    label: "Sertifikat",
-    href: "/peserta/sertifikat",
-  },
-  {
-    label: "Profile",
-    href: "/peserta/profile",
-  },
-];
+import LogoutButton from "../logout-button";
 
 const MenuSidebar = () => {
-  const { menu } = useAuth();
+  const { menu, user } = useAuth();
   const router = useRouter();
   return (
     <div className="sticky h-full py-5 pb-10 px-5 w-full">
@@ -39,6 +21,7 @@ const MenuSidebar = () => {
             </Link>
           );
         })}
+        {user?.role === "admin" && <LogoutButton className={"text-left"} />}
       </div>
     </div>
   );
