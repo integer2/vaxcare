@@ -23,9 +23,9 @@ const TambahVaksin = () => {
       await API().post("/vaksin/tambah", data);
       setVaksin((prevValue) => [...prevValue, data]);
       toast.success("Data berhasil ditambahkan");
-      closeModal();
     } catch (error) {
-      toast.error("Data gagal ditambahakan. No Batch sudah ada.");
+      toast.error(error.response.data.message);
+    } finally {
     }
   };
 
