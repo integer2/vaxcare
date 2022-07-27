@@ -26,20 +26,6 @@ const DataTableRow = ({ no_batch_vaksin, id_administrator, nama, stok }) => {
 
   return (
     <>
-      {showEditVaksin && (
-        <EditVaksin
-          vaksinData={{ no_batch_vaksin, nama, id_administrator, stok }}
-          closeModal={closeModalEdit}
-        />
-      )}
-
-      {showDeleteVaksin && (
-        <DeleteVaksin
-          closeModal={closeModalDelete}
-          dataVaksin={{ no_batch_vaksin, id_administrator }}
-        />
-      )}
-
       <tr>
         <td className="py-4">{nama}</td>
         <td className="py-4">{no_batch_vaksin}</td>
@@ -51,6 +37,19 @@ const DataTableRow = ({ no_batch_vaksin, id_administrator, nama, stok }) => {
           <button onClick={openModalDelete}>
             <TrashIcon className="text-multiplayer-red h-5" />
           </button>
+          {showEditVaksin && (
+            <EditVaksin
+              vaksinData={{ no_batch_vaksin, nama, id_administrator, stok }}
+              closeModal={closeModalEdit}
+            />
+          )}
+
+          {showDeleteVaksin && (
+            <DeleteVaksin
+              closeModal={closeModalDelete}
+              dataVaksin={{ no_batch_vaksin, id_administrator }}
+            />
+          )}
         </td>
       </tr>
     </>

@@ -11,14 +11,13 @@ import { toast } from "react-toastify";
 const ProfileForm = () => {
   const [loading, setLoading] = React.useState(false);
 
+  const { user, setUser } = useAuth();
+
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
-
-  const { user, setUser } = useAuth();
-
   const onClick = async (data) => {
     setLoading(true);
     try {
@@ -28,7 +27,7 @@ const ProfileForm = () => {
         return {
           ...prevUser,
           ...response.peserta,
-          nama: response.peserta.nama_lengkap,
+          nama: response.peserta?.nama_lengkap,
         };
       });
     } catch (error) {
@@ -61,7 +60,12 @@ const ProfileForm = () => {
             id="id_peserta"
             className="border w-full rounded px-3 py-2 text-14px text-gray-1 border-gray-4"
             defaultValue={user?.id}
-            {...register("id_peserta", validasiForm.id_peserta)}
+            value={user?.id}
+            {...register("id_peserta", {
+              ...validasiForm.id_peserta,
+              value: user?.id,
+            })}
+            disabled
           />
           {errors.id_peserta && (
             <FormAlert message={errors.id_peserta.message} />
@@ -177,7 +181,10 @@ const ProfileForm = () => {
         </div>
       </div>
       <div>
-        <button className="ml-auto flex max-w-[169px] w-full p-2 items-center justify-center bg-multiplayer-orange text-white font-medium rounded-[5px] disabled:opacity-50" disabled={loading}>
+        <button
+          className="ml-auto flex max-w-[169px] w-full p-2 items-center justify-center bg-multiplayer-orange text-white font-medium rounded-[5px] disabled:opacity-50"
+          disabled={loading}
+        >
           {loading && <LoadingSpinner />}
           Simpan
         </button>

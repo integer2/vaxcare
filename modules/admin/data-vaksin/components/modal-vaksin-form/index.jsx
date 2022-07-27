@@ -6,7 +6,7 @@ import ModalContainer from "../../../../../components/modal-container";
 import { useForm } from "react-hook-form";
 import { setMaxLength, setRequired } from "../../../../../utils/validator";
 
-const ModalVaksinForm = ({ closeModal, onSubmit, defaultVaksinData, label }) => {
+const ModalVaksinForm = ({ closeModal, onSubmit, defaultVaksinData, label, disabled }) => {
   const {
     register,
     handleSubmit,
@@ -56,9 +56,10 @@ const ModalVaksinForm = ({ closeModal, onSubmit, defaultVaksinData, label }) => 
               Nomor Batch
             </label>
             <input
-              className="border border-gray-7 block p-2 text-gray-7 focus:outline-gray-7 rounded-md w-full text-16px"
+              className="border border-gray-7 block p-2 text-gray-7 focus:outline-gray-7 rounded-md w-full text-16px disabled:bg-gray-100"
               type="text"
               id="no_batch"
+              disabled={disabled}
               defaultValue={defaultVaksinData?.no_batch_vaksin}
               {...register("no_batch_vaksin", {
                 required: setRequired("Nomor Batch"),

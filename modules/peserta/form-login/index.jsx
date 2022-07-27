@@ -51,13 +51,14 @@ const FormLoginPeserta = () => {
         <div className="flex flex-col gap-5">
           <div>
             <label
-              htmlFor="id_peserta"
+              htmlFor="no_telp"
               className="block mb-1 text-14px font-medium after:content-['*'] after:text-multiplayer-red"
             >
               No Telepon
             </label>
             <input
               type="text"
+              id="no_telp"
               className="border w-full rounded px-3 py-2 text-14px text-gray-1 border-gray-4"
               {...register("no_telp", validasiForm.no_telp)}
             />
@@ -65,13 +66,14 @@ const FormLoginPeserta = () => {
           </div>
           <div>
             <label
-              htmlFor="id_peserta"
+              htmlFor="password"
               className="block mb-1 text-14px font-medium after:content-['*'] after:text-multiplayer-red"
             >
               Password
             </label>
             <input
               type="password"
+              id="password"
               className="border w-full rounded px-3 py-2 text-14px text-gray-1 border-gray-4"
               {...register("password", validasiForm.password)}
             />
