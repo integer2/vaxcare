@@ -18,7 +18,7 @@ const ProfileHeaderCard = ({ user }) => {
       <div className="flex items-center gap-10">
         <div>
           <div className="h-[100px] w-[100px] bg-white rounded-full flex shadow-lg border p-5">
-            <UserIcon className="text-gray-1" />
+            <UserIcon className="text-blue-3" />
           </div>
         </div>
         <div className="flex flex-col">

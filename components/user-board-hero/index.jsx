@@ -11,7 +11,7 @@ const UserBoardHero = () => {
       <div className="flex container">
         <div className="flex flex-col items-center justify-center py-12 max-w-[274px] w-full gap-4">
           <div className="h-[100px] w-[100px] bg-white rounded-full flex p-5">
-            <UserIcon className="text-gray-1" />
+            <UserIcon className="text-blue-3" />
           </div>
           <div className="text-white text-center">
             <p className="mb-2 text-24px font-medium">{user?.nama}</p>
