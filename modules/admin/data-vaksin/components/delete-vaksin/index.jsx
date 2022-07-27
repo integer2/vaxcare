@@ -1,12 +1,33 @@
 import { XIcon } from "@heroicons/react/solid";
 import React from "react";
+import { toast } from "react-toastify";
 import ModalContainer from "../../../../../components/modal-container";
 import { useVaksin } from "../../../../../context/vaksin";
+import { API } from "../../../../../services/api.service";
 
 const DeleteVaksin = ({ closeModal, dataVaksin }) => {
   const { setVaksin } = useVaksin();
 
-  const handleDelete = () => {};
+  const handleDelete = async () => {
+    try {
+      const result = await API().delete("/vaksin/hapus", {
+        data: {
+          no_batch_vaksin: dataVaksin.no_batch_vaksin,
+          id_administrator: dataVaksin.id_administrator,
+        },
+      });
+      // remove vaksin from state
+      setVaksin(
+        vaksin =>
+          vaksin.filter(v => v.no_batch_vaksin !== dataVaksin.no_batch_vaksin)
+      );
+      toast.success("Data vaksin berhasil dihapus");
+    } catch (error) {
+      console.log(error);
+    } finally {
+      closeModal();
+    }
+  };
 
   return (
     <ModalContainer onClick={closeModal}>

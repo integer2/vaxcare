@@ -33,7 +33,12 @@ const DataTableRow = ({ no_batch_vaksin, id_administrator, nama, stok }) => {
         />
       )}
 
-      {showDeleteVaksin && <DeleteVaksin closeModal={closeModalDelete} />}
+      {showDeleteVaksin && (
+        <DeleteVaksin
+          closeModal={closeModalDelete}
+          dataVaksin={{ no_batch_vaksin, id_administrator }}
+        />
+      )}
 
       <tr>
         <td className="py-4">{nama}</td>
