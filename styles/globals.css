@@ -28,3 +28,7 @@ html {
 .menu-layout-wrapper > * {
   min-width: 0;
 }
+
+table.table-crud tbody tr:nth-child(even) {
+  background-color: #f2f2f2;
+}

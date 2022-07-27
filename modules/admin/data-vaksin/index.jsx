@@ -39,7 +39,7 @@ const DataVaksin = () => {
                 <ButtonTambahVaksin onClick={handleTambahVaksinOpen} />
               </div>
             </div>
-            <table className="w-full border-spacing-4 text-14px">
+            <table className="table-crud table-fixed w-full border-spacing-4 text-14px">
               <thead className=" bg-blue-3 text-white">
                 <tr>
                   <th className="py-4">Nama</th>
