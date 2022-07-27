@@ -5,6 +5,13 @@ export const VaksinContext = createContext({
   setVaksin: () => {},
   showTambahVaksin: false,
   setShowTambahVaksin: () => {},
+  showEditVaksin: false,
+  setShowEditVaksin: () => {},
+  showDeleteVaksin: false,
+  setShowDeleteVaksin: () => {},
 });
+
+export const VaksinProvider = VaksinContext.Provider;
+export const VaksinConsumer = VaksinContext.Consumer;
 
 export const useVaksin = () => useContext(VaksinContext);

@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import CardContainer from "../../../components/card-container";
 import { useVaksin } from "../../../context/vaksin";
 import DataTableRow from "./components/data-table-row";
@@ -23,6 +23,10 @@ const DataVaksin = () => {
     const lastPageIndex = firstPageIndex + pageSize;
     return vaksin.slice(firstPageIndex, lastPageIndex);
   }, [currentPage, vaksin, pageSize]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [pageSize])
 
   return (
     <>
