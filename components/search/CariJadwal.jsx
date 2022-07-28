@@ -16,7 +16,7 @@ const CariJadwal = () => {
     <>
       <form
         onSubmit={handleSearchSubmit}
-        className="bg-white rounded-[20px] shadow-md px-[50px] py-9 mx-auto"
+        className="bg-white border rounded-[20px] shadow-md px-[50px] py-9 mx-auto"
       >
         <div className="flex flex-col md:flex-row gap-[34px] justify-center">
           <div className="pr-5 md:border-r-2 w-full">
