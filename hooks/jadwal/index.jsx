@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { API } from "../../services/api.service";
+import { useRouter } from "next/router";
+import defaultSearch from "../../data/default-search";
 
 export const useLokasi = () => {
   const [lokasi, setLokasi] = useState([]);
@@ -21,12 +23,56 @@ export const useLokasi = () => {
   return { lokasi, setLokasi };
 };
 
-export const useSearchJadwal = ({ defaultValue }) => {
-  const [search, setSearch] = useState(defaultValue);
+export const useSearchJadwal = () => {
+  const router = useRouter();
+  const searchValue = router.query.search;
+  const [search, setSearch] = useState(defaultSearch);
 
-  const handleSearch = (e) => {
-    setSearch(e.target.value);
+  useEffect(() => {
+    if (searchValue) {
+      try {
+        setSearch(JSON.parse(searchValue));
+      } catch (error) {
+        router.push("/jadwal");
+      }
+    }
+  }, [router, searchValue]);
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    // passing search to url
+    router.push({
+      pathname: "/jadwal",
+      query: {
+        search: JSON.stringify(search),
+      },
+    });
   };
 
-  return { search, setSearch, handleSearch };
+  const handleChangeLokasi = (e) => {
+    const value = e.target.value;
+    const label = e.target.options[e.target.selectedIndex].text;
+    setSearch({
+      ...search,
+      lokasi: {
+        label,
+        value,
+      },
+    });
+  };
+
+  const handleChangeTanggal = (e) => {
+    setSearch({
+      ...search,
+      tanggal: e.target.value,
+    });
+  };
+
+  return {
+    search,
+    setSearch,
+    handleSearchSubmit,
+    handleChangeLokasi,
+    handleChangeTanggal,
+  };
 };

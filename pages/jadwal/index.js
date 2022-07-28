@@ -1,9 +1,13 @@
-import React from 'react'
+import React from "react";
+import MainLayout from "../../components/layout/MainLayout";
+import DaftarJadwal from "../../modules/daftar-jadwal";
 
 const JadwalPage = () => {
   return (
-    <div>JadwalPage</div>
-  )
-}
+    <MainLayout>
+      <DaftarJadwal />
+    </MainLayout>
+  );
+};
 
-export default JadwalPage
+export default JadwalPage;

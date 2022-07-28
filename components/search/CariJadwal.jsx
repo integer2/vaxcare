@@ -1,42 +1,23 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useLokasi, useSearchJadwal } from "../../hooks/jadwal";
 import { formatDate } from "../../utils/format";
+import { SearchIcon } from "@heroicons/react/outline";
 
 const CariJadwal = () => {
   const { lokasi } = useLokasi();
-  const { search, setSearch, handleSearch } = useSearchJadwal({
-    defaultValue: {
-      lokasi: {
-        label: "Semua",
-        value: "",
-      },
-      tanggal: new Date().toISOString().split("T")[0],
-    },
-  });
-
-  const handleChangeLokasi = (e) => {
-    const value = e.target.value;
-    const label = e.target.options[e.target.selectedIndex].text;
-    setSearch({
-      ...search,
-      lokasi: {
-        label,
-        value,
-      },
-    });
-  };
-
-  const handleChangeTanggal = (e) => {
-    setSearch({
-      ...search,
-      tanggal: e.target.value,
-    });
-  };
-
+  const {
+    search,
+    handleChangeLokasi,
+    handleChangeTanggal,
+    handleSearchSubmit,
+  } = useSearchJadwal();
+  
   return (
     <>
       <form
-      className="bg-white rounded-[20px] shadow-md px-[50px] py-9 mx-auto">
+        onSubmit={handleSearchSubmit}
+        className="bg-white rounded-[20px] shadow-md px-[50px] py-9 mx-auto"
+      >
         <div className="flex flex-col md:flex-row gap-[34px] justify-center">
           <div className="pr-5 md:border-r-2 w-full">
             <label
@@ -48,7 +29,7 @@ const CariJadwal = () => {
             <select
               id="lokasi"
               className="w-full text-20px font-medium text-blue-3 focus:outline-none"
-              defaultValue={search.lokasi.value}
+              value={search.lokasi.value}
               onChange={handleChangeLokasi}
             >
               <option value="">Semua</option>
@@ -72,7 +53,7 @@ const CariJadwal = () => {
               type="date"
               id="tanggal"
               className="w-full text-20px font-medium text-blue-3 focus:outline-none"
-              defaultValue={search.tanggal}
+              value={search.tanggal}
               onChange={handleChangeTanggal}
             />
           </div>
@@ -89,20 +70,7 @@ const CariJadwal = () => {
               type="submit"
               className="bg-multiplayer-orange py-4 px-10 text-white rounded-[10px] w-full md:w-auto flex items-center justify-center"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-8 w-8"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2.5"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                />
-              </svg>
+              <SearchIcon className="h-8 w-8" />
             </button>
           </div>
         </div>
