@@ -4,7 +4,13 @@ import CariJadwal from "../components/search/CariJadwal";
 import HomeVaccineImages from "../components/HomeVaccineImages";
 import TahapanVaksinasi from "../components/TahapanVaksinasi";
 
+import { useRouter } from "next/router";
+
 export default function HomePage() {
+  const router = useRouter();
+  const vaksinSekarang = () => {
+    router.push("/jadwal");
+  };
   return (
     <MainLayout>
       <div>
@@ -25,7 +31,10 @@ export default function HomePage() {
                   <h1 className="text-4xl text-white font-semibold leading-normal">
                     Lindungi Diri Dan Keluarga Dengan Vaksinasi
                   </h1>
-                  <button className="px-5 py-2 flex items-center justify-center text-blue-3 bg-white rounded-[5px] font-medium">
+                  <button
+                    onClick={vaksinSekarang}
+                    className="px-5 py-2 flex items-center justify-center text-blue-3 bg-white rounded-[5px] font-medium"
+                  >
                     Vaksin Sekarang
                   </button>
                 </div>
