@@ -3,7 +3,7 @@ import React from "react";
 
 export const DashboardCardOrange = ({ counter, label }) => {
   return (
-    <div className="bg-multiplayer-orange flex-1 p-5 md:p-7 lg:p-10 rounded-3xl flex flex-col gap-5">
+    <div className="bg-multiplayer-orange flex-1 p-5 md:p-7 lg:p-10 rounded-3xl flex flex-col gap-5 shadow-lg">
       <div className="flex items-center gap-4">
         <div className="bg-white p-3 rounded-full">
           <BookOpenIcon className="h-5 w-5 text-multiplayer-orange" />
@@ -17,7 +17,7 @@ export const DashboardCardOrange = ({ counter, label }) => {
 
 export const DashboardCardGreen = ({ counter, label }) => {
   return (
-    <div className="bg-multiplayer-green flex-1 p-5 md:p-7 lg:p-10 rounded-3xl flex flex-col gap-5">
+    <div className="bg-multiplayer-green flex-1 p-5 md:p-7 lg:p-10 rounded-3xl flex flex-col gap-5 shadow-lg">
       <div className="flex items-center gap-4">
         <div className="bg-white p-3 rounded-full">
           <CheckIcon className="h-5 w-5 text-multiplayer-green" />
@@ -31,7 +31,7 @@ export const DashboardCardGreen = ({ counter, label }) => {
 
 export const DashboardCardRed = ({ counter, label }) => {
   return (
-    <div className="bg-multiplayer-red flex-1 p-5 md:p-7 lg:p-10 rounded-3xl flex flex-col gap-5">
+    <div className="bg-multiplayer-red flex-1 p-5 md:p-7 lg:p-10 rounded-3xl flex flex-col gap-5 shadow-lg">
       <div className="flex items-center gap-4">
         <div className="bg-white p-3 rounded-full">
           <XIcon className="h-5 w-5 text-multiplayer-red" />
