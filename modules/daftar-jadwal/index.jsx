@@ -1,6 +1,7 @@
 import React from "react";
 import CariJadwal from "../../components/search/CariJadwal";
-import JadwalCard from "./components/jadwal-card";
+import DaftarContainer from "./components/daftar-container";
+import { DaftarJadwalProvider } from "./context";
 
 const DaftarJadwal = () => {
   return (
@@ -8,10 +9,9 @@ const DaftarJadwal = () => {
       <div>
         <CariJadwal />
       </div>
-      <div className="space-y-10">
-        <JadwalCard />
-        <JadwalCard />
-      </div>
+      <DaftarJadwalProvider>
+        <DaftarContainer />
+      </DaftarJadwalProvider>
     </div>
   );
 };

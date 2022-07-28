@@ -12,7 +12,6 @@ export const useLokasi = () => {
       const { lokasi } = response.data;
       setLokasi(lokasi);
     } catch (error) {
-      console.log(error);
     }
   };
 
