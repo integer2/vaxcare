@@ -6,30 +6,11 @@ import { StaffMedisProvider } from "../../context/staff-medis";
 import { API } from "../../services/api.service";
 import DataStaffMedis from "../../modules/admin/data-staff-medis";
 
-export const getServerSideProps = async (ctx) => {
-  try {
-    const response = await API(ctx).post("/staff-medis/");
-    const { staff_medis } = response.data;
-    return {
-      props: {
-        staff_medis,
-      },
-    };
-  } catch (error) {
-    console.log(error);
-    return {
-      props: {
-        staff_medis: [],
-      },
-    };
-  }
-};
-
-const StafMedisPage = ({ staff_medis }) => {
+const StafMedisPage = () => {
   return (
     <MainLayout>
       <MenuLayout>
-        <StaffMedisProvider staff_medis={staff_medis}>
+        <StaffMedisProvider>
           <DataStaffMedis />
         </StaffMedisProvider>
       </MenuLayout>

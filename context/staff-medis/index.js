@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { API } from "../../services/api.service";
 
 const StaffMedisContext = createContext({
@@ -9,8 +9,8 @@ const StaffMedisContext = createContext({
   deleteStaffMedis: Promise,
 });
 
-export const StaffMedisProvider = (props) => {
-  const [staffMedis, setStaffMedis] = useState(props.staff_medis);
+export const StaffMedisProvider = ({ children }) => {
+  const [staffMedis, setStaffMedis] = useState([]);
 
   const addStaffMedis = async (newStaffMedis) => {
     await API().post("/staff-medis/create", newStaffMedis);
@@ -42,6 +42,17 @@ export const StaffMedisProvider = (props) => {
       return newStaff;
     });
   };
+
+  const handleFirstVisit = async () => {
+    const response = await API().post("/staff-medis/");
+    const { staff_medis } = response.data;
+    setStaffMedis(staff_medis);
+  };
+  
+  useEffect(() => {
+    handleFirstVisit();
+  }, []);
+
   return (
     <StaffMedisContext.Provider
       value={{
@@ -52,7 +63,7 @@ export const StaffMedisProvider = (props) => {
         deleteStaffMedis,
       }}
     >
-      {props.children}
+      {children}
     </StaffMedisContext.Provider>
   );
 };
