@@ -3,25 +3,12 @@ import { toast } from "react-toastify";
 import ModalJadwalForm from "../modal-jadwal-form";
 import { useJadwal } from "../../../../../context/jadwal";
 import { API } from "../../../../../services/api.service";
+import { useVaksinList } from "../../hooks/useVaksinList";
 
 const TambahJadwal = ({ closeModal }) => {
   const { addJadwal } = useJadwal();
 
-  const [vaksinList, setVaksinList] = useState([]);
-
-  const getVaksinList = async () => {
-    try {
-      const response = await API().post("/vaksin/byadminready");
-      const { vaksin } = response.data;
-      setVaksinList(vaksin);
-    } catch (error) {
-      setVaksinList([]);
-    }
-  };
-
-  useEffect(() => {
-    getVaksinList();
-  }, []);
+  const [vaksinList] = useVaksinList();
 
   const onSubmit = async (data) => {
     // check if vaksin sisa is greater than kuota

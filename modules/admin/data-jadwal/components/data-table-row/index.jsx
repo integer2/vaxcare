@@ -2,7 +2,7 @@ import { PencilAltIcon, TrashIcon } from "@heroicons/react/outline";
 import React from "react";
 import { formatDate, formatTime } from "../../../../../utils/format";
 import DeleteStaff from "../delete-staff";
-import EditStaff from "../edit-staff";
+import EditJadwal from "../edit-jadwal";
 
 const DataTableRow = ({ jadwal }) => {
   const [showEditJadwal, setShowEditJadwal] = React.useState(false);
@@ -41,10 +41,7 @@ const DataTableRow = ({ jadwal }) => {
             <TrashIcon className="text-multiplayer-red h-5" />
           </button>
           {showEditJadwal && (
-            <EditStaff
-              staffData={{ id, nama_lengkap, alamat, no_telp }}
-              closeModal={closeModalEdit}
-            />
+            <EditJadwal dataJadwal={jadwal} closeModal={closeModalEdit} />
           )}
 
           {showDeleteJadwal && (

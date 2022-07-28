@@ -18,11 +18,20 @@ export const JadwalProvider = ({ children }) => {
   };
 
   const deleteJadwal = async (currentJadwal) => {
-    // To Do
+    await API().post("/jadwal/delete", currentJadwal);
+    setJadwal(
+      jadwal.filter((jadwal) => jadwal.id_jadwal !== currentJadwal.id_jadwal)
+    );
   };
 
   const updateJadwal = (currentJadwal) => {
-    // To Do
+    API().post("/jadwal/update", currentJadwal);
+    // update jadwal value by currentJadwal
+    setJadwal(
+      jadwal.map((jadwal) =>
+        jadwal.id_jadwal === currentJadwal.id_jadwal ? currentJadwal : jadwal
+      )
+    );
   };
 
   const handleFirstVisit = async () => {

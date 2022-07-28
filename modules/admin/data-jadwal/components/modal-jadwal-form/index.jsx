@@ -5,7 +5,6 @@ import ModalContainer from "../../../../../components/modal-container";
 
 import { useForm } from "react-hook-form";
 import { setMaxLength, setRequired } from "../../../../../utils/validator";
-import { API } from "../../../../../services/api.service";
 
 const ModalJadwalForm = ({
   closeModal,
@@ -13,7 +12,7 @@ const ModalJadwalForm = ({
   defaultVaksinData,
   label,
   disabled,
-  vaksinList
+  vaksinList,
 }) => {
   const {
     register,
@@ -71,12 +70,25 @@ const ModalJadwalForm = ({
                 required: setRequired("Jenis Vaksin"),
               })}
             >
-              <option value="">{vaksinList.length === 0 ? "Tidak ada vaksin yang tersedia" : "Pilih Jenis Vaksin"}</option>
-              {vaksinList.map((vaksin, index) => (
-                <option key={index} value={vaksin.no_batch_vaksin}>
-                  {`${vaksin.no_batch_vaksin} - ${vaksin.nama} (${vaksin.sisa})`}
-                </option>
-              ))}
+              <option value="">
+                {vaksinList?.length === 0
+                  ? "Tidak ada vaksin yang tersedia"
+                  : "Pilih Jenis Vaksin"}
+              </option>
+              {vaksinList.map((vaksin, index) => {
+                return (
+                  <option
+                    key={index}
+                    value={vaksin.no_batch_vaksin}
+                    selected={
+                      defaultVaksinData?.no_batch_vaksin ===
+                      vaksin?.no_batch_vaksin
+                    }
+                  >
+                    {`${vaksin.no_batch_vaksin} - ${vaksin.nama} (${vaksin.sisa})`}
+                  </option>
+                );
+              })}
             </select>
             {errors?.no_batch_vaksin && (
               <FormAlert message={errors.no_batch_vaksin.message} />
