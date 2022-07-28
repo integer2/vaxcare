@@ -28,10 +28,8 @@ export const LoadingSpinner = () => {
 export const LoadingSplashScreen = () => {
   return (
     <div className="flex justify-center items-center h-screen bg-blue-3">
-      <div className="relative max-w-xs">
-
-      </div>
-      <Image src={"/vaxcare.png"} layout="fill" alt="vaxcare"/>
+      <div className="relative max-w-xs"></div>
+      <Image src={"/vaxcare.png"} layout="fill" alt="vaxcare" />
     </div>
   );
-}
+};

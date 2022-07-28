@@ -35,7 +35,7 @@ export default function HomePage() {
         </div>
         <div className="relative -top-44">
           <div className="container">
-            <div className="px-20">
+            <div className="md:px-20">
               <div className="relative">
                 <div className="absolute right-0 -z-10 -top-[390px] hidden md:block">
                   <Image

@@ -12,7 +12,6 @@ const DeleteJadwal = ({ closeModal, dataJadwal }) => {
       await deleteJadwal(dataJadwal);
       toast.success("Data vaksin berhasil dihapus");
     } catch (error) {
-      console.log(error);
       toast.error(error.response.data.message);
     } finally {
       closeModal();

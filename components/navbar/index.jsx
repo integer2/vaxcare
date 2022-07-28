@@ -46,6 +46,7 @@ const Navbar = () => {
                   alt="vaxcare"
                   layout="fill"
                   objectFit="cover"
+                  priority={true}
                 />
               </div>
             </Link>

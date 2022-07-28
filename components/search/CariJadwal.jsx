@@ -7,8 +7,8 @@ const CariJadwal = () => {
   const { search, setSearch, handleSearch } = useSearchJadwal({
     defaultValue: {
       lokasi: {
-        label: "",
-        value: "Semua",
+        label: "Semua",
+        value: "",
       },
       tanggal: new Date().toISOString().split("T")[0],
     },
@@ -33,13 +33,10 @@ const CariJadwal = () => {
     });
   };
 
-  useEffect(() => {
-    console.log(search);
-  });
-
   return (
     <>
-      <form className="bg-white rounded-[20px] shadow-md px-[50px] py-9 mx-auto">
+      <form
+      className="bg-white rounded-[20px] shadow-md px-[50px] py-9 mx-auto">
         <div className="flex flex-col md:flex-row gap-[34px] justify-center">
           <div className="pr-5 md:border-r-2 w-full">
             <label
