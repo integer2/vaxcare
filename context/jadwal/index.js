@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { API } from "../../services/api.service";
 
 export const JadwalContext = createContext({
@@ -9,8 +9,8 @@ export const JadwalContext = createContext({
   updateJadwal: Promise,
 });
 
-export const JadwalProvider = (props) => {
-  const [jadwal, setJadwal] = useState(props.jadwal);
+export const JadwalProvider = ({ children }) => {
+  const [jadwal, setJadwal] = useState([]);
 
   const addJadwal = async (newJadwal) => {
     await API().post("/jadwal/create", newJadwal);
@@ -25,11 +25,23 @@ export const JadwalProvider = (props) => {
     // To Do
   };
 
+  const handleFirstVisit = async () => {
+    try {
+      const response = await API().post("/jadwal/byadmin");
+      const { jadwal } = response.data;
+      setJadwal(jadwal);
+    } catch (error) {}
+  };
+
+  useEffect(() => {
+    handleFirstVisit();
+  });
+
   return (
     <JadwalContext.Provider
       value={{ jadwal, setJadwal, addJadwal, updateJadwal, deleteJadwal }}
     >
-      {props.children}
+      {children}
     </JadwalContext.Provider>
   );
 };

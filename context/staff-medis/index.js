@@ -44,9 +44,11 @@ export const StaffMedisProvider = ({ children }) => {
   };
 
   const handleFirstVisit = async () => {
-    const response = await API().post("/staff-medis/");
-    const { staff_medis } = response.data;
-    setStaffMedis(staff_medis);
+    try {
+      const response = await API().post("/staff-medis/");
+      const { staff_medis } = response.data;
+      setStaffMedis(staff_medis);
+    } catch (error) {}
   };
   
   useEffect(() => {
