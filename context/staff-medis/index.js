@@ -42,7 +42,6 @@ export const StaffMedisProvider = (props) => {
       return newStaff;
     });
   };
-
   return (
     <StaffMedisContext.Provider
       value={{

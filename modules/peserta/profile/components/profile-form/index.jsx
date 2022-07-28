@@ -10,6 +10,7 @@ import { toast } from "react-toastify";
 
 const ProfileForm = ({ user }) => {
   const [loading, setLoading] = React.useState(false);
+  const {setUser} = useAuth();
 
   const {
     register,
