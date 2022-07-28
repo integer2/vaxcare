@@ -1,6 +1,42 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useLokasi, useSearchJadwal } from "../../hooks/jadwal";
+import { formatDate } from "../../utils/format";
 
 const CariJadwal = () => {
+  const { lokasi } = useLokasi();
+  const { search, setSearch, handleSearch } = useSearchJadwal({
+    defaultValue: {
+      lokasi: {
+        label: "",
+        value: "Semua",
+      },
+      tanggal: new Date().toISOString().split("T")[0],
+    },
+  });
+
+  const handleChangeLokasi = (e) => {
+    const value = e.target.value;
+    const label = e.target.options[e.target.selectedIndex].text;
+    setSearch({
+      ...search,
+      lokasi: {
+        label,
+        value,
+      },
+    });
+  };
+
+  const handleChangeTanggal = (e) => {
+    setSearch({
+      ...search,
+      tanggal: e.target.value,
+    });
+  };
+
+  useEffect(() => {
+    console.log(search);
+  });
+
   return (
     <>
       <form className="bg-white rounded-[20px] shadow-md px-[50px] py-9 mx-auto">
@@ -15,8 +51,17 @@ const CariJadwal = () => {
             <select
               id="lokasi"
               className="w-full text-20px font-medium text-blue-3 focus:outline-none"
+              defaultValue={search.lokasi.value}
+              onChange={handleChangeLokasi}
             >
               <option value="">Semua</option>
+              {lokasi.map((data, index) => {
+                return (
+                  <option key={index} value={data.lokasi}>
+                    {data.lokasi}
+                  </option>
+                );
+              })}
             </select>
           </div>
           <div className="pr-5 md:border-r-2 w-full">
@@ -30,6 +75,8 @@ const CariJadwal = () => {
               type="date"
               id="tanggal"
               className="w-full text-20px font-medium text-blue-3 focus:outline-none"
+              defaultValue={search.tanggal}
+              onChange={handleChangeTanggal}
             />
           </div>
           <div className="pr-5 md:border-r-2 w-full">
@@ -37,7 +84,7 @@ const CariJadwal = () => {
               Vaksinasi Pada
             </h3>
             <p className="w-full text-20px font-medium text-blue-3 focus:outline-none">
-              Semua, 4 Juli 2022
+              {search.lokasi.label}, {formatDate(search.tanggal)}
             </p>
           </div>
           <div className="self-center w-full md:w-auto">
