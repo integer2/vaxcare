@@ -3,7 +3,6 @@ import Image from "next/image";
 import CariJadwal from "../components/search/CariJadwal";
 import HomeVaccineImages from "../components/HomeVaccineImages";
 import TahapanVaksinasi from "../components/TahapanVaksinasi";
-import { getCookies } from "../utils/cookies";
 
 export default function HomePage() {
   return (
@@ -35,17 +34,19 @@ export default function HomePage() {
           </div>
         </div>
         <div className="relative -top-44">
-          <div className="px-20 container">
-            <div className="relative">
-              <div className="absolute right-0 -z-10 -top-[390px] hidden md:block">
-                <Image
-                  src={"/nurse.png"}
-                  width={451}
-                  height={487}
-                  alt="nurse"
-                />
+          <div className="container">
+            <div className="px-20">
+              <div className="relative">
+                <div className="absolute right-0 -z-10 -top-[390px] hidden md:block">
+                  <Image
+                    src={"/nurse.png"}
+                    width={451}
+                    height={487}
+                    alt="nurse"
+                  />
+                </div>
+                <CariJadwal />
               </div>
-              <CariJadwal />
             </div>
           </div>
           <div className="container mt-10">
