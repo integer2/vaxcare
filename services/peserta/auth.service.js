@@ -21,6 +21,7 @@ export const pesertaAuth = {
     jenis_kelamin,
     no_telp,
     password,
+    alamat,
   }) => {
     const response = await API().post(authUrl.signup, {
       id_peserta,
@@ -29,6 +30,7 @@ export const pesertaAuth = {
       jenis_kelamin,
       no_telp,
       password,
+      alamat,
     });
     return response.data;
   },
