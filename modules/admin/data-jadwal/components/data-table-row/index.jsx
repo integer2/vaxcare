@@ -1,7 +1,7 @@
 import { PencilAltIcon, TrashIcon } from "@heroicons/react/outline";
 import React from "react";
 import { formatDate, formatTime } from "../../../../../utils/format";
-import DeleteStaff from "../delete-staff";
+import DeleteStaff from "../delete-jadwal";
 import EditJadwal from "../edit-jadwal";
 
 const DataTableRow = ({ jadwal }) => {
@@ -45,10 +45,7 @@ const DataTableRow = ({ jadwal }) => {
           )}
 
           {showDeleteJadwal && (
-            <DeleteStaff
-              closeModal={closeModalDelete}
-              dataStaffMedis={{ id }}
-            />
+            <DeleteStaff closeModal={closeModalDelete} dataJadwal={jadwal} />
           )}
         </td>
       </tr>

@@ -2,16 +2,17 @@ import { XIcon } from "@heroicons/react/solid";
 import React from "react";
 import { toast } from "react-toastify";
 import ModalContainer from "../../../../../components/modal-container";
-import { useStaffMedis } from "../../../../../context/staff-medis";
+import { useJadwal } from "../../../../../context/jadwal";
 
-const DeleteStaff = ({ closeModal, dataStaffMedis }) => {
-  const { deleteStaffMedis } = useStaffMedis();
+const DeleteJadwal = ({ closeModal, dataJadwal }) => {
+  const { deleteJadwal } = useJadwal();
 
   const handleDelete = async () => {
     try {
-      await deleteStaffMedis(dataStaffMedis);
+      await deleteJadwal(dataJadwal);
       toast.success("Data vaksin berhasil dihapus");
     } catch (error) {
+      console.log(error);
       toast.error(error.response.data.message);
     } finally {
       closeModal();
@@ -53,4 +54,4 @@ const DeleteStaff = ({ closeModal, dataStaffMedis }) => {
   );
 };
 
-export default DeleteStaff;
+export default DeleteJadwal;

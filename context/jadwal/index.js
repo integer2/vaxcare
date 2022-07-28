@@ -18,7 +18,11 @@ export const JadwalProvider = ({ children }) => {
   };
 
   const deleteJadwal = async (currentJadwal) => {
-    await API().post("/jadwal/delete", currentJadwal);
+    await API().delete(`/jadwal/delete`, {
+      data: {
+        id_jadwal: currentJadwal.id_jadwal,
+      },
+    });
     setJadwal(
       jadwal.filter((jadwal) => jadwal.id_jadwal !== currentJadwal.id_jadwal)
     );
@@ -26,7 +30,6 @@ export const JadwalProvider = ({ children }) => {
 
   const updateJadwal = (currentJadwal) => {
     API().post("/jadwal/update", currentJadwal);
-    // update jadwal value by currentJadwal
     setJadwal(
       jadwal.map((jadwal) =>
         jadwal.id_jadwal === currentJadwal.id_jadwal ? currentJadwal : jadwal
