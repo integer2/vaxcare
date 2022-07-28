@@ -16,15 +16,16 @@ export const getServerSideProps = async (ctx) => {
       },
     };
   } catch (error) {
+    console.log(error);
     return {
-      props: {},
+      props: {
+        staff_medis: [],
+      },
     };
   }
 };
 
 const StafMedisPage = ({ staff_medis }) => {
-  console.log(staff_medis);
-  console.log("Hello World")
   return (
     <MainLayout>
       <MenuLayout>
