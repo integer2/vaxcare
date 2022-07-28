@@ -35,7 +35,7 @@ export const JadwalProvider = ({ children }) => {
 
   useEffect(() => {
     handleFirstVisit();
-  });
+  }, []);
 
   return (
     <JadwalContext.Provider
