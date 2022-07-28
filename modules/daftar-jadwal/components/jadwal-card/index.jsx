@@ -1,8 +1,8 @@
 import React from "react";
 import { formatDate, formatTime } from "../../../../utils/format";
+import PilihJadwal from "../pilih-jadwal";
 
 const JadwalCard = ({ jadwal }) => {
-  console.log(jadwal);
   return (
     <div className="bg-white shadow-md rounded-[10px] px-12 py-8 border">
       <div className="flex flex-col gap-10">
@@ -29,9 +29,7 @@ const JadwalCard = ({ jadwal }) => {
           <div className="bg-blue-3 px-6 py-2 text-white font-semibold rounded-md">
             #{jadwal["Vaksin"].nama}
           </div>
-          <button className="py-2 px-6 bg-multiplayer-orange text-white font-medium rounded-md">
-            Pilih
-          </button>
+          <PilihJadwal jadwal={jadwal} />
         </div>
       </div>
     </div>
