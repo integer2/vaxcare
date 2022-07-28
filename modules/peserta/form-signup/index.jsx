@@ -26,7 +26,7 @@ const FormSignupPeserta = () => {
       toast.success("Berhasil Membuat Akun!", {
         pauseOnFocusLoss: false,
         pauseOnHover: false,
-        onClose: () => router.push("/masuk"),
+        onClose: () => router.push("/auth/peserta/masuk"),
       });
     } catch (error) {
       toast.error(error?.response?.data?.message);

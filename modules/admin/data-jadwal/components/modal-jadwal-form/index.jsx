@@ -71,7 +71,7 @@ const ModalJadwalForm = ({
                 required: setRequired("Jenis Vaksin"),
               })}
             >
-              <option value="">Pilih Jenis Vaksin</option>
+              <option value="">{vaksinList.length === 0 ? "Tidak ada vaksin yang tersedia" : "Pilih Jenis Vaksin"}</option>
               {vaksinList.map((vaksin, index) => (
                 <option key={index} value={vaksin.no_batch_vaksin}>
                   {`${vaksin.no_batch_vaksin} - ${vaksin.nama} (${vaksin.sisa})`}

@@ -2,14 +2,18 @@ import React from "react";
 import { useAuth } from "../../context/auth";
 
 const LogoutButton = ({ className, label }) => {
-  const { logout } = useAuth();
-  const handleLogout = () => {
-    logout();
+  const { setShowLogout } = useAuth();
+
+  const handleButtonClick = () => {
+    setShowLogout(true);
   };
+
   return (
-    <button className={className} onClick={handleLogout}>
-      {label ? label : "Logout"}
-    </button>
+    <>
+      <button className={className} onClick={handleButtonClick}>
+        {label ? label : "Logout"}
+      </button>
+    </>
   );
 };
 

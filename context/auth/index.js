@@ -6,6 +6,7 @@ import { cleanCookies, getCookies } from "../../utils/cookies";
 import jwt from "jsonwebtoken";
 import menuPeserta from "../../data/menu-peserta";
 import menuAdmin from "../../data/menu-admin";
+import LogoutModal from "../../components/logout-modal";
 
 const AuthContext = createContext({
   user: undefined,
@@ -15,7 +16,8 @@ const AuthContext = createContext({
   loginPeserta: Promise,
   loginAdmin: Promise,
   menu: [],
-  logout: Promise,
+  logout: () => {},
+  setShowLogout: () => {},
 });
 
 export const AuthProvider = ({ children }) => {
@@ -24,6 +26,7 @@ export const AuthProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [menu, setMenu] = useState([]);
   const router = useRouter();
+  const [showLogout, setShowLogout] = useState(false);
 
   const loginPeserta = async ({ no_telp, password }) => {
     try {
@@ -54,7 +57,6 @@ export const AuthProvider = ({ children }) => {
     setIsAuthenticated(false);
     cleanCookies();
     setMenu([]);
-    router.push("/");
   };
 
   const handleFirstVisit = async () => {
@@ -118,8 +120,10 @@ export const AuthProvider = ({ children }) => {
         loginAdmin,
         logout,
         menu,
+        setShowLogout,
       }}
     >
+      {showLogout && <LogoutModal />}
       {children}
     </AuthContext.Provider>
   );
