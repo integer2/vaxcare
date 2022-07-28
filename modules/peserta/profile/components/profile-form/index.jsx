@@ -8,16 +8,17 @@ import { LoadingSpinner } from "../../../../../components/loading";
 
 import { toast } from "react-toastify";
 
-const ProfileForm = () => {
+const ProfileForm = ({ user }) => {
   const [loading, setLoading] = React.useState(false);
-
-  const { user, setUser } = useAuth();
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm();
+  } = useForm({
+    defaultValues: { ...user, id_peserta: user.id },
+  });
+
   const onClick = async (data) => {
     setLoading(true);
     try {
@@ -37,10 +38,6 @@ const ProfileForm = () => {
     }
   };
 
-  if (!user) {
-    return null;
-  }
-
   return (
     <form
       onSubmit={handleSubmit(onClick)}
@@ -59,11 +56,8 @@ const ProfileForm = () => {
             type="text"
             id="id_peserta"
             className="border w-full rounded px-3 py-2 text-14px text-gray-1 border-gray-4"
-            defaultValue={user?.id}
-            value={user?.id}
             {...register("id_peserta", {
               ...validasiForm.id_peserta,
-              value: user?.id,
             })}
             disabled
           />
@@ -82,7 +76,6 @@ const ProfileForm = () => {
             type="text"
             id="nama_lengkap"
             className="border w-full rounded px-3 py-2 text-14px text-gray-1 border-gray-4"
-            defaultValue={user?.nama_lengkap}
             {...register("nama_lengkap", validasiForm.nama_lengkap)}
           />
           {errors.nama_lengkap && (
@@ -100,7 +93,6 @@ const ProfileForm = () => {
             type="date"
             id="tanggal_lahir"
             className="border w-full rounded px-3 py-2 text-14px text-gray-1 border-gray-4"
-            defaultValue={user?.tanggal_lahir}
             {...register("tanggal_lahir", validasiForm.tanggal_lahir)}
           />
           {errors.tanggal_lahir && (
@@ -117,7 +109,6 @@ const ProfileForm = () => {
           <select
             id="jenis_kelamin"
             className="border w-full rounded px-3 py-2 text-14px text-gray-1 border-gray-4"
-            defaultValue={user?.jenis_kelamin}
             {...register("jenis_kelamin", validasiForm.jenis_kelamin)}
           >
             <option value={""}>Pilih Jenis Kelamin</option>
@@ -139,7 +130,6 @@ const ProfileForm = () => {
             type="tel"
             id="no_telp"
             className="border w-full rounded px-3 py-2 text-14px text-gray-1 border-gray-4"
-            defaultValue={user?.no_telp}
             {...register("no_telp", validasiForm.no_telp)}
           />
           {errors.no_telp && <FormAlert message={errors.no_telp.message} />}
@@ -155,7 +145,6 @@ const ProfileForm = () => {
             type={"password"}
             id="password"
             className="border w-full rounded px-3 py-2 text-14px text-gray-1 border-gray-4"
-            defaultValue={user?.password}
             {...register("password", validasiForm.password)}
           />
           {errors.password && <FormAlert message={errors.password.message} />}
@@ -174,7 +163,6 @@ const ProfileForm = () => {
               rows="3"
               className="w-full border px-3 py-2 text-14px text-gray-1 border-gray-4"
               {...register("alamat", validasiForm.alamat)}
-              defaultValue={user?.alamat}
             ></textarea>
             {errors.alamat && <FormAlert message={errors.alamat.message} />}
           </div>
