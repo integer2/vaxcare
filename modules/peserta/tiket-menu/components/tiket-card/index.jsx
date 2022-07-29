@@ -1,16 +1,14 @@
 import Link from "next/link";
 import React from "react";
 import { formatDate, formatTime } from "../../../../../utils/format";
-import { QRCodeSVG, QRCodeCanvas } from "qrcode.react";
+import { QRCodeSVG } from "qrcode.react";
 
 const TiketCard = ({ dataTiket, user }) => {
   console.log(dataTiket);
   return (
     <div className="bg-white rounded-[10px] border shadow-lg p-10 flex flex-col gap-10">
       <div className="flex justify-between items-center">
-        <div className="py-2 px-6 text-white bg-multiplayer-orange capitalize rounded-lg">
-          Status : {dataTiket.status}
-        </div>
+        <StatusTag status={dataTiket.status} />
         <p className="text-gray-2 text-24px">No Tiket : {dataTiket.no_tiket}</p>
       </div>
       <div className="gap-x-20 gap-y-10 grid grid-cols-3">
@@ -40,14 +38,14 @@ const TiketCard = ({ dataTiket, user }) => {
           <div>
             <h3 className="font-medium text-gray-2 text-20px">Nama Peserta</h3>
             <h2 className="font-medium text-dark-1 text-24px">
-              {user.nama_lengkap}
+              {user?.nama_lengkap}
             </h2>
           </div>
         </div>
         <div>
           <div>
             <h3 className="font-medium text-gray-2 text-20px">Id Peserta</h3>
-            <h2 className="font-medium text-dark-1 text-24px">{user.id}</h2>
+            <h2 className="font-medium text-dark-1 text-24px">{user?.id}</h2>
           </div>
         </div>
         <div>
@@ -61,7 +59,9 @@ const TiketCard = ({ dataTiket, user }) => {
         <div>
           <div>
             <h3 className="font-medium text-gray-2 text-20px">Dosis Vaksin</h3>
-            <h2 className="font-medium text-dark-1 text-24px">{dataTiket.dosis_vaksin}</h2>
+            <h2 className="font-medium text-dark-1 text-24px">
+              {dataTiket.dosis_vaksin}
+            </h2>
           </div>
         </div>
       </div>
@@ -80,3 +80,25 @@ const TiketCard = ({ dataTiket, user }) => {
 };
 
 export default TiketCard;
+
+const StatusTag = ({ status }) => {
+  if (status === "menunggu") {
+    return (
+      <div className="py-2 px-6 text-white bg-multiplayer-orange capitalize rounded-lg">
+        Status : {status}
+      </div>
+    );
+  } else if (status === "divaksin") {
+    return (
+      <div className="py-2 px-6 text-white bg-multiplayer-green capitalize rounded-lg">
+        Status : {status}
+      </div>
+    );
+  } else if (status === "batal") {
+    return (
+      <div className="py-2 px-6 text-white bg-multiplayer-red capitalize rounded-lg">
+        Status : {status}
+      </div>
+    );
+  }
+};
