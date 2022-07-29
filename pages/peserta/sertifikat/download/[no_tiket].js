@@ -103,7 +103,9 @@ const DownloadSertifikat = (props) => {
               </div>
             </div>
             <div className="p-2 bg-white rounded-xl">
-              <QRCodeSVG />
+              <QRCodeSVG
+                value={`http://localhost:3000/peserta/sertifikat/download/${dataVaksinasi.no_tiket}`}
+              />
             </div>
           </div>
           <div className="text-center text-gray-1 font-medium tracking-wide mt-8">
