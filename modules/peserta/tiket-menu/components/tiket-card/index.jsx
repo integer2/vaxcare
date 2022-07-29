@@ -4,7 +4,6 @@ import { formatDate, formatTime } from "../../../../../utils/format";
 import { QRCodeSVG } from "qrcode.react";
 
 const TiketCard = ({ dataTiket, user }) => {
-  console.log(dataTiket);
   return (
     <div className="bg-white rounded-[10px] border shadow-lg p-10 flex flex-col gap-10">
       <div className="flex justify-between items-center">

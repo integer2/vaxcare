@@ -24,9 +24,9 @@ const Sertifikat = () => {
       </div>
     );
   }
-  
+
   return (
-    <div>
+    <div className="space-y-10">
       {dataSertifikat.tiket.map((tiket, index) => {
         return <Card data={tiket} key={index} />;
       })}
