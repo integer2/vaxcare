@@ -75,7 +75,7 @@ const FiksasiVaksinasi = ({ closeModal, jadwal, user }) => {
                   Jenis Vaksin
                 </h3>
                 <h2 className="text-gray-1 text-24px font-medium">
-                  {jadwal["Vaksin"].nama}
+                  {jadwal.vaksin.nama}
                 </h2>
               </div>
             </div>

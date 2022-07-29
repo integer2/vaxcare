@@ -27,7 +27,7 @@ const JadwalCard = ({ jadwal }) => {
         </div>
         <div className="flex justify-between items-center">
           <div className="bg-blue-3 px-6 py-2 text-white font-semibold rounded-md">
-            #{jadwal["Vaksin"].nama}
+            #{jadwal.vaksin.nama}
           </div>
           <PilihJadwal jadwal={jadwal} />
         </div>

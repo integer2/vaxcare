@@ -28,7 +28,7 @@ const DataTableRow = ({ jadwal }) => {
     <>
       <tr>
         <td className="py-4">{formatDate(jadwal.tanggal)}</td>
-        <td className="py-4">{jadwal["Vaksin"].nama}</td>
+        <td className="py-4">{jadwal.vaksin.nama}</td>
         <td className="py-4">{formatTime(jadwal.waktu_mulai)}</td>
         <td className="py-4">{formatTime(jadwal.waktu_selesai)}</td>
         <td className="py-4">{jadwal.lokasi}</td>
