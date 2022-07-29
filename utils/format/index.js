@@ -20,7 +20,29 @@ export const formatDate = (date) => {
   return `${day} ${monthName[month - 1]} ${year}`;
 };
 
-export const formatTime = (time) => {
+export const formatTime = (time) => {  
   const [hour, minute, second] = time.split(":");
   return `${hour}:${minute}`;
+};
+
+export const formatUrutan = (angka) => {
+  const angkaHuruf = [
+    "satu",
+    "dua",
+    "tiga",
+    "empat",
+    "lima",
+    "enam",
+    "tujuh",
+    "delapan",
+  ];
+  const awalan = ["ke"];
+  const angkaTerbilang = angkaHuruf[angka - 1];
+  if (angka === 1) {
+    return `pertama`;
+  }
+  if (angka < 10) {
+    return `${awalan}${angkaTerbilang}`;
+  }
+  return "";
 };

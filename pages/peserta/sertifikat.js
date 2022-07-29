@@ -1,13 +1,19 @@
-import React from 'react'
-import MainLayout from '../../components/layout/MainLayout'
-import MenuLayout from '../../modules/layouts/menu-layout'
+import React from "react";
+import MainLayout from "../../components/layout/MainLayout";
+import { SertifikatProvider } from "../../context/sertifikat";
+import MenuLayout from "../../modules/layouts/menu-layout";
+import Sertifikat from "../../modules/peserta/sertifikat";
 
 const SertifikatPesertaPage = () => {
   return (
     <MainLayout>
-      <MenuLayout></MenuLayout>
+      <MenuLayout>
+        <SertifikatProvider>
+          <Sertifikat />
+        </SertifikatProvider>
+      </MenuLayout>
     </MainLayout>
-  )
-}
+  );
+};
 
-export default SertifikatPesertaPage
+export default SertifikatPesertaPage;
