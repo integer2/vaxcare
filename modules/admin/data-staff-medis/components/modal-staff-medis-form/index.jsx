@@ -38,7 +38,7 @@ const ModalStaffMedisForm = ({
             <XIcon className="h-7 text-gray-7" />
           </button>
         </div>
-        <div className="flex flex-col gap-3 text-left">
+        <div className="grid grid-cols-2 gap-3 text-left">
           <div className="w-80">
             <label
               className="block font-medium mb-2 text-gray-1 text-16px"
