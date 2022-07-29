@@ -1,11 +1,10 @@
-import { useRouter } from "next/router";
 import React, { useEffect, useRef } from "react";
-import { LoadingSpinner } from "../../../../components/loading-spinner";
-import AuthLayout from "../../../../modules/layouts/auth-layout";
-import { API } from "../../../../services/api.service";
+import { LoadingSpinner } from "../../../components/loading-spinner";
+import AuthLayout from "../../../modules/layouts/auth-layout";
+import { API } from "../../../services/api.service";
 
 import { QRCodeSVG } from "qrcode.react";
-import { formatDate, formatUrutan } from "../../../../utils/format";
+import { formatDate, formatUrutan } from "../../../utils/format";
 
 import { useReactToPrint } from "react-to-print";
 
@@ -104,7 +103,7 @@ const DownloadSertifikat = (props) => {
             </div>
             <div className="p-2 bg-white rounded-xl">
               <QRCodeSVG
-                value={`http://localhost:3000/peserta/sertifikat/download/${dataVaksinasi.no_tiket}`}
+                value={`http://localhost:3000/sertifikat/download/${dataVaksinasi.tiket[0].no_tiket}`}
               />
             </div>
           </div>

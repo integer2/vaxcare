@@ -13,8 +13,8 @@ const Card = ({ data }) => {
 
   const handleDownloadClick = () => {
     router.push(
-      "/peserta/sertifikat/download/[no_tiket]",
-      `/peserta/sertifikat/download/${data.no_tiket}`
+      "/sertifikat/download/[no_tiket]",
+      `/sertifikat/download/${data.no_tiket}`
     );
   };
   return (
@@ -22,7 +22,7 @@ const Card = ({ data }) => {
       <div className="flex gap-8">
         <div>
           <QRCodeSVG
-            value={`http://localhost:5000/peserta/sertifikat/download/${data.no_tiket}`}
+            value={`http://localhost:5000/sertifikat/download/${data.no_tiket}`}
           />
         </div>
         <div className="flex-1 flex flex-col justify-between gap-5">
