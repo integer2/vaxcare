@@ -22,7 +22,7 @@ const Card = ({ data }) => {
       <div className="flex gap-8">
         <div>
           <QRCodeSVG
-            value={`http://localhost:5000/peserta/vaksinasi/sertifikat/${data.no_tiket}`}
+            value={`http://localhost:5000/peserta/sertifikat/download/${data.no_tiket}`}
           />
         </div>
         <div className="flex-1 flex flex-col justify-between gap-5">
