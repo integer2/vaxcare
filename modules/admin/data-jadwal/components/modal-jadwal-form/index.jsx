@@ -81,8 +81,8 @@ const ModalJadwalForm = ({
                     key={index}
                     value={vaksin.no_batch_vaksin}
                     selected={
-                      defaultVaksinData?.no_batch_vaksin ===
-                      vaksin?.no_batch_vaksin
+                      parseInt(defaultVaksinData?.no_batch_vaksin) ===
+                      parseInt(vaksin?.no_batch_vaksin)
                     }
                   >
                     {`${vaksin.no_batch_vaksin} - ${vaksin.nama} (${vaksin.sisa})`}

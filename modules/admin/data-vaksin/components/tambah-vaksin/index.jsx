@@ -22,7 +22,7 @@ const TambahVaksin = () => {
     try {
       await API().post("/vaksin/tambah", data);
       setVaksin((prevValue) => [...prevValue, data]);
-      toast.success("Data berhasil ditambahkan");
+      toast.success("Data vaksin berhasil ditambahkan");
       closeModal();
     } catch (error) {
       toast.error(error.response.data.message);

@@ -17,7 +17,11 @@ const EditJadwal = ({ dataJadwal, closeModal }) => {
 
     if (vaksin.sisa < kuota) {
       if (dataJadwal.no_batch_vaksin !== parseInt(no_batch_vaksin)) {
-        toast.error("Kuota tidak mencukupi");
+        return toast.error("Stok vaksin tidak mencukupi");
+      } else {
+        if (dataJadwal.kuota < kuota) {
+          return toast.error("Stok vaksin tidak mencukupi");
+        }
       }
     }
 

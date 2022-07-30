@@ -10,7 +10,7 @@ const DeleteJadwal = ({ closeModal, dataJadwal }) => {
   const handleDelete = async () => {
     try {
       await deleteJadwal(dataJadwal);
-      toast.success("Data vaksin berhasil dihapus");
+      toast.success("Data jadwal berhasil dihapus");
     } catch (error) {
       toast.error(error.response.data.message);
     } finally {

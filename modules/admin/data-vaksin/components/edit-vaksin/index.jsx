@@ -20,7 +20,7 @@ const EditVaksin = ({ vaksinData, closeModal }) => {
         });
         return newVaksin;
       });
-      toast.success("Data berhasil diubah");
+      toast.success("Data vaksin berhasil diubah");
       closeModal();
     } catch (error) {
       toast.error(error.response.data.message);

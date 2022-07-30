@@ -18,13 +18,13 @@ const TambahJadwal = ({ closeModal }) => {
     );
 
     if (vaksin.sisa < kuota) {
-      toast.error("Kuota tidak mencukupi");
+      toast.error("Stok vaksin tidak mencukupi");
       return;
     }
 
     try {
-      addJadwal({ ...data, Vaksin: { nama: vaksin.nama } });
-      toast.success("Staff Medis berhasil ditambahkan");
+      addJadwal({ ...data, vaksin: { nama: vaksin.nama } });
+      toast.success("Jadwal berhasil ditambahkan");
       closeModal();
     } catch (error) {
       toast.error(error.response?.data?.message);

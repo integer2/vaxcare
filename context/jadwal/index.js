@@ -14,7 +14,9 @@ export const JadwalProvider = ({ children }) => {
 
   const addJadwal = async (newJadwal) => {
     await API().post("/jadwal/create", newJadwal);
-    setJadwal([...jadwal, newJadwal]);
+    const response = await API().post("/jadwal/byadmin");
+    const { jadwal } = response.data;
+    setJadwal(jadwal);
   };
 
   const deleteJadwal = async (currentJadwal) => {

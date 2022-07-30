@@ -10,7 +10,7 @@ const DeleteStaff = ({ closeModal, dataStaffMedis }) => {
   const handleDelete = async () => {
     try {
       await deleteStaffMedis(dataStaffMedis);
-      toast.success("Data vaksin berhasil dihapus");
+      toast.success("Data Staff Medis berhasil dihapus");
     } catch (error) {
       toast.error(error.response.data.message);
     } finally {

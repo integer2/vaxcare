@@ -34,7 +34,7 @@ const DataJadwal = () => {
     <>
       <CardContainer>
         <div className="flex flex-col gap-8">
-          <h1 className="text-24px font-medium">Data Staff Medis</h1>
+          <h1 className="text-24px font-medium">Data Jadwal</h1>
           <div>
             <div className="mb-2 flex justify-between p-3">
               <div>
