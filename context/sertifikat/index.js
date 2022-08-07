@@ -12,6 +12,7 @@ export const SertifikatProvider = ({ children }) => {
   const handleGetSertifikat = async () => {
     try {
       const response = await API().post("/vaksinasi/getAllVaksinasiByPeserta");
+      console.log(response)
       const { vaksinasi } = response.data;
       setDataSertifikat(vaksinasi);
     } catch (error) {

@@ -6,11 +6,15 @@ import Link from "next/link";
 
 const Sertifikat = () => {
   const { dataSertifikat, loading } = useSertifikat();
+  console.log(dataSertifikat);
 
   if (loading) {
     return <LoadingDashboard />;
   }
 
+  if(!dataSertifikat) {
+    return <div>Tidak ada data</div>
+  }
   // check objetc is empty
   if (Object.keys(dataSertifikat).length === 0) {
     return (
